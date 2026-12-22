@@ -295,3 +295,222 @@ nav {
         margin: 25px 0;
     }
 }
+/* ==============================
+   RESUME ANALYZER
+============================== */
+
+.resume-section {
+    padding: 30px;
+    color: #ffffff;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #a0a0b0;
+    font-size: 14px;
+}
+
+.resume-upload-box {
+    background: #191927;
+    border: 1px dashed #55556b;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.resume-upload-box h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.resume-upload-box p {
+    color: #a0a0b0;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+#resumeFile {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    color: #ffffff;
+}
+
+#analyzeResumeButton {
+    background: #7657f6;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#analyzeResumeButton:hover {
+    background: #6343e8;
+}
+
+#analyzeResumeButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#resumeStatus {
+    margin-top: 15px;
+}
+
+.resume-results {
+    max-width: 900px;
+}
+
+.resume-result-card {
+    background: #191927;
+    border: 1px solid #303044;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.resume-result-card h3 {
+    color: #a995ff;
+    margin-bottom: 12px;
+}
+
+.resume-result-card p,
+.resume-result-card li {
+    color: #d0d0dc;
+    line-height: 1.7;
+}
+
+.resume-result-card ul {
+    padding-left: 22px;
+}
+
+@media (max-width: 600px) {
+    .resume-section {
+        padding: 18px;
+    }
+
+    .resume-upload-box {
+        padding: 25px 15px;
+    }
+}
+/* Resume Analyzer */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.resume-section {
+    padding: 30px;
+    color: #ffffff;
+    scroll-margin-top: 30px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #a0a0b0;
+}
+
+.resume-upload-box {
+    background: #191927;
+    border: 1px dashed #55556b;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.resume-upload-box h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.resume-upload-box p {
+    color: #a0a0b0;
+    font-size: 13px;
+}
+
+#resumeFile {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    color: white;
+}
+
+#analyzeResumeButton {
+    background: #7657f6;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#analyzeResumeButton:hover {
+    background: #6343e8;
+}
+
+.resume-result-card {
+    background: #191927;
+    border: 1px solid #303044;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.resume-result-card h3 {
+    color: #a995ff;
+    margin-bottom: 12px;
+}
+
+.resume-result-card li,
+.resume-result-card p {
+    color: #d0d0dc;
+    line-height: 1.7;
+}
+
+.resume-result-card ul {
+    padding-left: 22px;
+}
+
+@media (max-width: 600px) {
+    .resume-section {
+        padding: 18px;
+    }
+
+    .resume-upload-box {
+        padding: 25px 15px;
+    }
+}

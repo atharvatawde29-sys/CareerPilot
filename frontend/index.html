@@ -30,7 +30,7 @@
                     <span>◈</span> AI Career Assistant
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="#resumeAnalyzer" class="nav-item">
                     <span>▤</span> Resume Analyzer
                 </a>
 
@@ -120,6 +120,36 @@
                     </p>
 
                 </div>
+
+            </section>
+            <!-- Resume Analyzer Section -->
+            <section class="resume-section" id="resumeAnalyzer">
+
+                <div class="section-heading">
+                    <h1>AI Resume Analyzer</h1>
+                    <p>Upload your resume and get AI-powered career insights.</p>
+                </div>
+
+                <div class="resume-upload-box">
+                    <div class="upload-icon">📄</div>
+
+                        <h2>Upload Your Resume</h2>
+                        <p>Choose your resume in PDF format (Maximum 10 MB).</p>
+
+                        <input
+            type="file"
+            id="resumeFile"
+            accept=".pdf,application/pdf"
+                        >
+
+                        <button type="button" id="analyzeResumeButton">
+            Analyze Resume
+                        </button>
+
+                        <p id="resumeStatus"></p>
+                </div>
+
+                <div id="resumeResults" class="resume-results"></div>
 
             </section>
 
