@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes.ai import router as ai_router
+from app.routes.resume import router as resume_router
 
 app = FastAPI(
     title="CareerPilot API",
@@ -10,7 +11,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Allow the local frontend to communicate with the backend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -22,7 +22,9 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+# Register application routes
 app.include_router(ai_router)
+app.include_router(resume_router)
 
 
 @app.get("/")
