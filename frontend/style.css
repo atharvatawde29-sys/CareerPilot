@@ -730,3 +730,128 @@ html {
     margin-top: 15px;
     color: #a5b4fc;
 }
+/* ==============================
+   JOB MATCHING
+============================== */
+
+.jobs-section {
+    display: block;
+    padding: 30px;
+    color: #ffffff;
+    scroll-margin-top: 30px;
+}
+
+.jobs-upload-box {
+    background: #191927;
+    border: 1px solid #303044;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.jobs-upload-box h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.jobs-upload-box p {
+    color: #a0a0b0;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.jobs-upload-box label {
+    display: block;
+    color: #d0d0dc;
+    font-size: 14px;
+    margin: 18px 0 8px;
+}
+
+#jobResumeFile {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #242437;
+    border: 1px solid #414158;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+#findJobsButton {
+    background: #7657f6;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#findJobsButton:hover {
+    background: #6343e8;
+}
+
+#findJobsButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#jobsStatus {
+    margin-top: 15px;
+}
+
+.job-results {
+    max-width: 900px;
+}
+
+.job-result-card {
+    background: #191927;
+    border: 1px solid #303044;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.job-result-card h3 {
+    color: #a995ff;
+    margin-bottom: 10px;
+}
+
+.job-result-card p,
+.job-result-card li {
+    color: #d0d0dc;
+    line-height: 1.8;
+}
+
+.job-result-card ul {
+    padding-left: 22px;
+    margin: 10px 0;
+}
+
+.job-match-progress {
+    height: 10px;
+    background: #303044;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 18px;
+}
+
+.job-match-progress-fill {
+    height: 100%;
+    background: #7657f6;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+@media (max-width: 600px) {
+    .jobs-section {
+        padding: 18px;
+    }
+
+    .jobs-upload-box {
+        padding: 20px;
+    }
+}

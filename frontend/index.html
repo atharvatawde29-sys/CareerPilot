@@ -34,7 +34,7 @@
                     <span>▤</span> Resume Analyzer
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="#jobMatching" class="nav-item">
                     <span>⌕</span> Job Matching
                 </a>
 
@@ -237,6 +237,42 @@
     </div>
 
     <div id="roadmapResults" class="roadmap-results"></div>
+
+</section>
+<!-- Job Matching Section -->
+
+<section class="jobs-section" id="jobMatching">
+
+    <div class="section-heading">
+        <h1>AI Job Matching</h1>
+        <p>
+            Discover job opportunities that match your skills.
+        </p>
+    </div>
+
+    <div class="jobs-upload-box">
+
+        <h2>Find Your Best Job Matches</h2>
+
+        <p>Upload your resume to discover suitable opportunities.</p>
+
+        <label for="jobResumeFile">Upload Resume (PDF)</label>
+
+        <input
+            type="file"
+            id="jobResumeFile"
+            accept=".pdf,application/pdf"
+        >
+
+        <button type="button" id="findJobsButton">
+            Find Matching Jobs
+        </button>
+
+        <p id="jobsStatus"></p>
+
+    </div>
+
+    <div id="jobResults" class="job-results"></div>
 
 </section>
 

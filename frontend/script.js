@@ -556,3 +556,194 @@ generateRoadmapButton.addEventListener("click", async function () {
     }
 
 });
+// ===================================
+// JOB MATCHING FUNCTIONALITY
+// ===================================
+
+const jobResumeFile = document.getElementById("jobResumeFile");
+const findJobsButton = document.getElementById("findJobsButton");
+const jobsStatus = document.getElementById("jobsStatus");
+const jobResults = document.getElementById("jobResults");
+
+const JOB_RESUME_API = "http://127.0.0.1:8000/api/resume/analyze";
+const JOB_MATCH_API = "http://127.0.0.1:8000/api/jobs/match";
+
+
+// Display Job Results
+
+function displayJobResults(jobs) {
+
+    jobResults.innerHTML = "";
+
+    if (!jobs || jobs.length === 0) {
+        jobsStatus.textContent = "No matching jobs found.";
+        return;
+    }
+
+    jobs.forEach(function (job) {
+
+        const card = document.createElement("div");
+        card.className = "job-result-card";
+
+        const title = document.createElement("h3");
+        title.textContent = job.title;
+
+        const company = document.createElement("p");
+        company.textContent = "Company: " + job.company;
+
+        const location = document.createElement("p");
+        location.textContent =
+            "Location: " + job.location + " | " + job.job_type;
+
+        const description = document.createElement("p");
+        description.textContent = job.description;
+
+        const score = document.createElement("h2");
+        score.textContent = job.match_percentage + "% Match";
+
+        const progress = document.createElement("div");
+        progress.className = "job-match-progress";
+
+        const progressFill = document.createElement("div");
+        progressFill.className = "job-match-progress-fill";
+        progressFill.style.width = job.match_percentage + "%";
+
+        progress.appendChild(progressFill);
+
+        const matchedHeading = document.createElement("h4");
+        matchedHeading.textContent = "Matched Skills";
+
+        const matchedList = document.createElement("ul");
+
+        job.matched_skills.forEach(function (skill) {
+            const item = document.createElement("li");
+            item.textContent = skill;
+            matchedList.appendChild(item);
+        });
+
+        const missingHeading = document.createElement("h4");
+        missingHeading.textContent = "Skills to Improve";
+
+        const missingList = document.createElement("ul");
+
+        job.missing_skills.forEach(function (skill) {
+            const item = document.createElement("li");
+            item.textContent = skill;
+            missingList.appendChild(item);
+        });
+
+        card.appendChild(title);
+        card.appendChild(company);
+        card.appendChild(location);
+        card.appendChild(description);
+        card.appendChild(score);
+        card.appendChild(progress);
+        card.appendChild(matchedHeading);
+        card.appendChild(matchedList);
+        card.appendChild(missingHeading);
+        card.appendChild(missingList);
+
+        jobResults.appendChild(card);
+
+    });
+}
+
+
+// Find Matching Jobs
+
+findJobsButton.addEventListener("click", async function () {
+
+    const file = jobResumeFile.files[0];
+
+    if (!file) {
+        jobsStatus.textContent = "Please upload your PDF resume.";
+        return;
+    }
+
+    if (!file.name.toLowerCase().endsWith(".pdf") ||
+        file.type !== "application/pdf") {
+        jobsStatus.textContent = "Please select a valid PDF file.";
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        jobsStatus.textContent = "File size must not exceed 10 MB.";
+        return;
+    }
+
+    findJobsButton.disabled = true;
+    findJobsButton.textContent = "Analyzing Resume...";
+    jobsStatus.textContent = "Extracting your skills...";
+    jobResults.innerHTML = "";
+
+    try {
+
+        // Step 1: Analyze Resume
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const resumeResponse = await fetch(JOB_RESUME_API, {
+            method: "POST",
+            body: formData
+        });
+
+        const resumeData = await resumeResponse.json();
+
+        if (!resumeResponse.ok) {
+            throw new Error(
+                resumeData.detail || "Resume analysis failed."
+            );
+        }
+
+        const candidateSkills = resumeData.technical_skills;
+
+        if (!Array.isArray(candidateSkills) ||
+            candidateSkills.length === 0) {
+            throw new Error("No technical skills were found in your resume.");
+        }
+
+        // Step 2: Find Matching Jobs
+
+        jobsStatus.textContent = "Finding suitable jobs...";
+
+        const jobResponse = await fetch(JOB_MATCH_API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                candidate_skills: candidateSkills
+            })
+        });
+
+        const jobData = await jobResponse.json();
+
+        if (!jobResponse.ok) {
+            throw new Error(
+                jobData.detail || "Job matching failed."
+            );
+        }
+
+        // Step 3: Display Results
+
+        displayJobResults(jobData.jobs);
+
+        jobsStatus.textContent =
+            "Found " + jobData.total_jobs +
+            " matching opportunities!";
+
+    } catch (error) {
+
+        jobsStatus.textContent = "Error: " + error.message;
+
+        console.error("Job Matching Error:", error);
+
+    } finally {
+
+        findJobsButton.disabled = false;
+        findJobsButton.textContent = "Find Matching Jobs";
+
+    }
+
+});
