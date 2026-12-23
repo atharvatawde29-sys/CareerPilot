@@ -855,3 +855,126 @@ html {
         padding: 20px;
     }
 }
+
+/* ===================================
+   AI MOCK INTERVIEW
+=================================== */
+
+.interview-section {
+    display: block;
+    padding: 30px;
+    color: #ffffff;
+    scroll-margin-top: 30px;
+}
+
+.interview-container,
+.interview-question-box,
+.interview-feedback {
+    background: #191927;
+    border: 1px solid #303044;
+    border-radius: 16px;
+    padding: 25px;
+    max-width: 750px;
+    margin-bottom: 25px;
+}
+
+.interview-container h2,
+.interview-question-box h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.interview-container p {
+    color: #a0a0b0;
+    margin-bottom: 20px;
+}
+
+.interview-container label,
+.interview-question-box label {
+    display: block;
+    color: #d0d0dc;
+    font-size: 14px;
+    margin: 18px 0 8px;
+}
+
+.interview-container select,
+#interviewAnswer {
+    width: 100%;
+    padding: 12px;
+    color: #ffffff;
+    background: #242437;
+    border: 1px solid #414158;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#interviewAnswer {
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+#startInterviewButton,
+#submitInterviewAnswer {
+    background: #7657f6;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 18px;
+}
+
+#startInterviewButton:hover,
+#submitInterviewAnswer:hover {
+    background: #6343e8;
+}
+
+#startInterviewButton:disabled,
+#submitInterviewAnswer:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.interview-question-box,
+.interview-feedback {
+    display: none;
+}
+
+#interviewQuestion {
+    color: #c8baff;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 18px 0;
+}
+
+.interview-feedback h2,
+.interview-feedback h3 {
+    color: #a995ff;
+    margin: 15px 0 10px;
+}
+
+.interview-feedback p,
+.interview-feedback li {
+    color: #d0d0dc;
+    line-height: 1.8;
+}
+
+.interview-feedback ul {
+    padding-left: 22px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    .interview-section {
+        padding: 18px;
+    }
+
+    .interview-container,
+    .interview-question-box,
+    .interview-feedback {
+        padding: 20px;
+    }
+}

@@ -46,8 +46,8 @@
                     <span>▦</span> Learning Roadmap
                 </a>
 
-                <a href="#" class="nav-item">
-                    <span>◷</span> Mock Interviews
+                <a href="#mockInterview" class="nav-item">
+                    <span>🎤</span> Mock Interviews
                 </a>
             </nav>
 
@@ -275,6 +275,68 @@
     <div id="jobResults" class="job-results"></div>
 
 </section>
+
+<!-- AI Mock Interview Section -->
+<section class="interview-section" id="mockInterview">
+
+    <div class="section-heading">
+        <h1>AI Mock Interview</h1>
+        <p>Practice interviews and improve your confidence with AI-powered feedback.</p>
+    </div>
+
+    <div class="interview-container">
+
+        <h2>Start Your Mock Interview</h2>
+        <p>Choose your career role and interview difficulty.</p>
+
+        <label for="interviewRole">Target Career</label>
+        <select id="interviewRole">
+            <option value="Python Developer">Python Developer</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+        </select>
+
+        <label for="interviewDifficulty">Difficulty Level</label>
+        <select id="interviewDifficulty">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+
+        <button type="button" id="startInterviewButton">
+            Start Interview
+        </button>
+
+        <p id="interviewStatus"></p>
+
+    </div>
+
+    <div id="interviewQuestionBox" class="interview-question-box">
+
+        <h2>Interview Question</h2>
+
+        <p id="interviewQuestion"></p>
+
+        <label for="interviewAnswer">Your Answer</label>
+
+        <textarea
+            id="interviewAnswer"
+            placeholder="Write your answer here..."
+            rows="6"
+        ></textarea>
+
+        <button type="button" id="submitInterviewAnswer">
+            Submit Answer
+        </button>
+
+    </div>
+
+    <div id="interviewFeedback" class="interview-feedback"></div>
+
+</section>
+
 
         </main>
 

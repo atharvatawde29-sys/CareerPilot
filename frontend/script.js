@@ -747,3 +747,182 @@ findJobsButton.addEventListener("click", async function () {
     }
 
 });
+
+// ===================================
+// AI MOCK INTERVIEW FUNCTIONALITY
+// ===================================
+
+const interviewRole = document.getElementById("interviewRole");
+const interviewDifficulty = document.getElementById("interviewDifficulty");
+const startInterviewButton = document.getElementById("startInterviewButton");
+const submitInterviewAnswer = document.getElementById("submitInterviewAnswer");
+
+const interviewStatus = document.getElementById("interviewStatus");
+const interviewQuestionBox = document.getElementById("interviewQuestionBox");
+const interviewQuestion = document.getElementById("interviewQuestion");
+const interviewAnswer = document.getElementById("interviewAnswer");
+const interviewFeedback = document.getElementById("interviewFeedback");
+
+const INTERVIEW_QUESTION_API = "http://127.0.0.1:8000/api/interview/question";
+const INTERVIEW_EVALUATE_API = "http://127.0.0.1:8000/api/interview/evaluate";
+
+let currentInterviewQuestion = "";
+
+// Generate Interview Question
+startInterviewButton.addEventListener("click", async function () {
+
+    const selectedRole = interviewRole.value;
+    const selectedDifficulty = interviewDifficulty.value;
+
+    startInterviewButton.disabled = true;
+    startInterviewButton.textContent = "Generating Question...";
+
+    interviewStatus.textContent = "CareerPilot is preparing your interview...";
+    interviewQuestionBox.style.display = "none";
+    interviewFeedback.style.display = "none";
+
+    try {
+        const response = await fetch(INTERVIEW_QUESTION_API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                target_role: selectedRole,
+                difficulty: selectedDifficulty
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Question generation failed.");
+        }
+
+        currentInterviewQuestion = data.question;
+
+        interviewQuestion.textContent = data.question;
+        interviewAnswer.value = "";
+
+        interviewQuestionBox.style.display = "block";
+        interviewStatus.textContent =
+            "Question generated! Answer it below.";
+
+    } catch (error) {
+        interviewStatus.textContent = "Error: " + error.message;
+        console.error("Interview question error:", error);
+    } finally {
+        startInterviewButton.disabled = false;
+        startInterviewButton.textContent = "Start Interview";
+    }
+});
+
+
+// Evaluate Interview Answer
+submitInterviewAnswer.addEventListener("click", async function () {
+
+    const answer = interviewAnswer.value.trim();
+
+    if (!currentInterviewQuestion) {
+        interviewStatus.textContent = "Please generate a question first.";
+        return;
+    }
+
+    if (!answer) {
+        interviewStatus.textContent = "Please write your answer first.";
+        return;
+    }
+
+    submitInterviewAnswer.disabled = true;
+    submitInterviewAnswer.textContent = "Evaluating...";
+
+    interviewStatus.textContent = "AI is evaluating your answer...";
+    interviewFeedback.style.display = "none";
+
+    try {
+        const response = await fetch(INTERVIEW_EVALUATE_API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                target_role: interviewRole.value,
+                question: currentInterviewQuestion,
+                answer: answer
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Answer evaluation failed.");
+        }
+
+        displayInterviewFeedback(data);
+
+        interviewStatus.textContent = "Your interview feedback is ready!";
+
+    } catch (error) {
+        interviewStatus.textContent = "Error: " + error.message;
+        console.error("Interview evaluation error:", error);
+    } finally {
+        submitInterviewAnswer.disabled = false;
+        submitInterviewAnswer.textContent = "Submit Answer";
+    }
+});
+
+
+// Display AI Feedback
+function displayInterviewFeedback(data) {
+
+    interviewFeedback.innerHTML = "";
+
+    const scoreHeading = document.createElement("h2");
+    scoreHeading.textContent = "Your Score: " + data.score + "/10";
+
+    const feedbackHeading = document.createElement("h3");
+    feedbackHeading.textContent = "Overall Feedback";
+
+    const feedbackText = document.createElement("p");
+    feedbackText.textContent = data.feedback;
+
+    const strengthsHeading = document.createElement("h3");
+    strengthsHeading.textContent = "Your Strengths";
+
+    const strengthsList = document.createElement("ul");
+
+    data.strengths.forEach(function (strength) {
+        const item = document.createElement("li");
+        item.textContent = strength;
+        strengthsList.appendChild(item);
+    });
+
+    const improvementsHeading = document.createElement("h3");
+    improvementsHeading.textContent = "Areas to Improve";
+
+    const improvementsList = document.createElement("ul");
+
+    data.improvements.forEach(function (improvement) {
+        const item = document.createElement("li");
+        item.textContent = improvement;
+        improvementsList.appendChild(item);
+    });
+
+    const suggestedHeading = document.createElement("h3");
+    suggestedHeading.textContent = "Suggested Better Answer";
+
+    const suggestedAnswer = document.createElement("p");
+    suggestedAnswer.textContent = data.suggested_answer;
+
+    interviewFeedback.appendChild(scoreHeading);
+    interviewFeedback.appendChild(feedbackHeading);
+    interviewFeedback.appendChild(feedbackText);
+    interviewFeedback.appendChild(strengthsHeading);
+    interviewFeedback.appendChild(strengthsList);
+    interviewFeedback.appendChild(improvementsHeading);
+    interviewFeedback.appendChild(improvementsList);
+    interviewFeedback.appendChild(suggestedHeading);
+    interviewFeedback.appendChild(suggestedAnswer);
+
+    interviewFeedback.style.display = "block";
+}
