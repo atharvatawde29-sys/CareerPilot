@@ -38,8 +38,8 @@
                     <span>⌕</span> Job Matching
                 </a>
 
-                <a href="#" class="nav-item">
-                    <span>◎</span> Skill Analysis
+                <a href="#skillAnalysis" class="nav-item">
+                    <span>◈</span> Skill Analysis
                 </a>
 
                 <a href="#" class="nav-item">
@@ -152,6 +152,54 @@
                 <div id="resumeResults" class="resume-results"></div>
 
             </section>
+            <!-- Skill Gap Analysis Section -->
+<section class="skill-section" id="skillAnalysis">
+
+    <div class="section-heading">
+        <h1>Skill Gap Analysis</h1>
+        <p>
+            Discover how your current skills compare
+            with your target career.
+        </p>
+    </div>
+
+    <div class="skill-upload-box">
+
+        <h2>Analyze Your Career Skills</h2>
+
+        <p>Upload your resume and select your target role.</p>
+
+        <label for="skillResumeFile">Upload Resume (PDF)</label>
+
+        <input
+            type="file"
+            id="skillResumeFile"
+            accept=".pdf,application/pdf"
+        >
+
+        <label for="targetRole">Select Target Career</label>
+
+        <select id="targetRole">
+            <option value="Python Developer">Python Developer</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Machine Learning Engineer">
+                Machine Learning Engineer
+            </option>
+        </select>
+
+        <button type="button" id="analyzeSkillsButton">
+            Analyze Skills
+        </button>
+
+        <p id="skillStatus"></p>
+
+    </div>
+
+    <div id="skillResults" class="skill-results"></div>
+
+</section>
 
         </main>
 

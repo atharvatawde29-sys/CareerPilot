@@ -514,3 +514,127 @@ html {
         padding: 25px 15px;
     }
 }
+
+/* ==============================
+   SKILL GAP ANALYSIS
+============================== */
+
+.skill-section {
+    padding: 30px;
+    color: #ffffff;
+    scroll-margin-top: 30px;
+}
+
+.skill-upload-box {
+    background: #191927;
+    border: 1px solid #303044;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.skill-upload-box h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.skill-upload-box p {
+    color: #a0a0b0;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.skill-upload-box label {
+    display: block;
+    color: #d0d0dc;
+    font-size: 14px;
+    margin: 18px 0 8px;
+}
+
+#skillResumeFile,
+#targetRole {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #414158;
+    background: #242437;
+    color: white;
+    margin-bottom: 15px;
+}
+
+#targetRole {
+    cursor: pointer;
+}
+
+#analyzeSkillsButton {
+    background: #7657f6;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#analyzeSkillsButton:hover {
+    background: #6343e8;
+}
+
+#analyzeSkillsButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.skill-results {
+    max-width: 900px;
+}
+
+.skill-result-card {
+    background: #191927;
+    border: 1px solid #303044;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.skill-result-card h3 {
+    color: #a995ff;
+    margin-bottom: 15px;
+}
+
+.skill-result-card p,
+.skill-result-card li {
+    color: #d0d0dc;
+    line-height: 1.8;
+}
+
+.skill-result-card ul {
+    padding-left: 22px;
+}
+
+.skill-progress {
+    height: 12px;
+    background: #303044;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.skill-progress-fill {
+    height: 100%;
+    background: #7657f6;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+@media (max-width: 600px) {
+    .skill-section {
+        padding: 18px;
+    }
+
+    .skill-upload-box {
+        padding: 20px;
+    }
+}
