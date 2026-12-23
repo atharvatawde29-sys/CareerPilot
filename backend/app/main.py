@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routes.skills import router as skills_router
 from app.routes.ai import router as ai_router
 from app.routes.resume import router as resume_router
+from app.routes.roadmap import router as roadmap_router
 
 app = FastAPI(
     title="CareerPilot API",
@@ -26,6 +27,7 @@ app.add_middleware(
 app.include_router(ai_router)
 app.include_router(resume_router)
 app.include_router(skills_router)
+app.include_router(roadmap_router)
 
 
 @app.get("/")

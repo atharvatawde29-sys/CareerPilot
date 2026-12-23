@@ -1,0 +1,55 @@
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
+from app.services.roadmap_service import generate_learning_roadmap
+
+router = APIRouter(
+    prefix="/api/roadmap",
+    tags=["Learning Roadmap"]
+)
+
+
+class RoadmapRequest(BaseModel):
+    target_role: str = Field(min_length=1, max_length=100)
+    missing_skills: list[str] = Field(min_length=1, max_length=30)
+
+
+class RoadmapWeek(BaseModel):
+    week: int
+    title: str
+    focus: str
+    topics: list[str]
+    practical_task: str
+
+
+class RoadmapResponse(BaseModel):
+    target_role: str
+    overview: str
+    estimated_duration: str
+    roadmap: list[RoadmapWeek]
+
+
+@router.post("/generate", response_model=RoadmapResponse)
+def create_roadmap(request: RoadmapRequest):
+
+    try:
+        result = generate_learning_roadmap(
+            request.target_role,
+            request.missing_skills
+        )
+
+        return RoadmapResponse(**result)
+
+    except RuntimeError:
+        raise HTTPException(
+            status_code=503,
+            detail="AI service is not configured correctly."
+        )
+
+    except Exception as exc:
+        print(f"Roadmap generation error: {type(exc).__name__}")
+
+        raise HTTPException(
+            status_code=502,
+            detail="Could not generate the learning roadmap."
+        )

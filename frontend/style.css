@@ -638,3 +638,95 @@ html {
         padding: 20px;
     }
 }
+/* Learning Roadmap Section */
+.roadmap-section {
+    display: block;
+    padding: 30px;
+    color: #ffffff;
+    scroll-margin-top: 30px;
+}
+
+.roadmap-input-box {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #191927;
+    border: 1px solid #303044;
+    border-radius: 14px;
+}
+
+.roadmap-input-box h2 {
+    margin-bottom: 10px;
+}
+
+.roadmap-input-box p {
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.roadmap-input-box label {
+    display: block;
+    margin: 15px 0 8px;
+}
+
+#roadmapRole {
+    width: 100%;
+    padding: 12px;
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#generateRoadmapButton {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#generateRoadmapButton:hover {
+    background: #4f46e5;
+}
+
+.roadmap-results {
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.roadmap-overview,
+.roadmap-week-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.roadmap-week-card h3 {
+    color: #a5b4fc;
+    margin-bottom: 12px;
+}
+
+.roadmap-week-card p,
+.roadmap-week-card li {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.roadmap-week-card ul {
+    padding-left: 22px;
+    margin: 10px 0;
+}
+
+#roadmapStatus {
+    margin-top: 15px;
+    color: #a5b4fc;
+}

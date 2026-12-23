@@ -42,8 +42,8 @@
                     <span>◈</span> Skill Analysis
                 </a>
 
-                <a href="#" class="nav-item">
-                    <span>✧</span> Learning Roadmap
+                <a href="#learningRoadmap" class="nav-item">
+                    <span>▦</span> Learning Roadmap
                 </a>
 
                 <a href="#" class="nav-item">
@@ -198,6 +198,45 @@
     </div>
 
     <div id="skillResults" class="skill-results"></div>
+
+</section>
+<!-- Learning Roadmap Section -->
+<section class="roadmap-section" id="learningRoadmap">
+
+    <div class="section-heading">
+        <h1>Personalized Learning Roadmap</h1>
+        <p>
+            Turn your skill gaps into a structured learning journey.
+        </p>
+    </div>
+
+    <div class="roadmap-input-box">
+
+        <h2>Generate Your Learning Plan</h2>
+
+        <p>Select your target career to generate a roadmap.</p>
+
+        <label for="roadmapRole">Target Career</label>
+
+        <select id="roadmapRole">
+            <option value="Python Developer">Python Developer</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Machine Learning Engineer">
+                Machine Learning Engineer
+            </option>
+        </select>
+
+        <button type="button" id="generateRoadmapButton">
+            Generate Learning Roadmap
+        </button>
+
+        <p id="roadmapStatus"></p>
+
+    </div>
+
+    <div id="roadmapResults" class="roadmap-results"></div>
 
 </section>
 

@@ -3,6 +3,7 @@ const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 const chatMessages = document.getElementById("chatMessages");
 const sendButton = document.getElementById("sendButton");
+let latestSkillGapData = null;
 
 const API_URL = "http://127.0.0.1:8000/api/ai/chat";
 
@@ -306,6 +307,7 @@ function createSkillCard(title, items) {
 
 
 function displaySkillResults(data) {
+    latestSkillGapData = data;
     skillResults.replaceChildren();
 
     // Candidate Summary
@@ -420,4 +422,137 @@ analyzeSkillsButton.addEventListener("click", async function () {
         analyzeSkillsButton.disabled = false;
         analyzeSkillsButton.textContent = "Analyze Skills";
     }
+});
+// Learning Roadmap Elements
+
+const roadmapRole = document.getElementById("roadmapRole");
+const generateRoadmapButton = document.getElementById("generateRoadmapButton");
+const roadmapStatus = document.getElementById("roadmapStatus");
+const roadmapResults = document.getElementById("roadmapResults");
+
+const ROADMAP_API_URL = "http://127.0.0.1:8000/api/roadmap/generate";
+
+
+// Display Generated Roadmap
+
+function displayRoadmap(data) {
+
+    roadmapResults.innerHTML = "";
+
+    const overviewCard = document.createElement("div");
+    overviewCard.className = "roadmap-overview";
+
+    const heading = document.createElement("h2");
+    heading.textContent = data.target_role + " Learning Roadmap";
+
+    const overview = document.createElement("p");
+    overview.textContent = data.overview;
+
+    const duration = document.createElement("p");
+    duration.textContent = "Estimated Duration: " + data.estimated_duration;
+
+    overviewCard.appendChild(heading);
+    overviewCard.appendChild(overview);
+    overviewCard.appendChild(duration);
+
+    roadmapResults.appendChild(overviewCard);
+
+
+    data.roadmap.forEach(function (week) {
+
+        const weekCard = document.createElement("div");
+        weekCard.className = "roadmap-week-card";
+
+        const weekTitle = document.createElement("h3");
+        weekTitle.textContent = "Week " + week.week + ": " + week.title;
+
+        const focus = document.createElement("p");
+        focus.textContent = "Focus: " + week.focus;
+
+        const topicsHeading = document.createElement("p");
+        topicsHeading.textContent = "Topics to Learn:";
+
+        const topicsList = document.createElement("ul");
+
+        week.topics.forEach(function (topic) {
+            const item = document.createElement("li");
+            item.textContent = topic;
+            topicsList.appendChild(item);
+        });
+
+        const task = document.createElement("p");
+        task.textContent = "Practical Task: " + week.practical_task;
+
+        weekCard.appendChild(weekTitle);
+        weekCard.appendChild(focus);
+        weekCard.appendChild(topicsHeading);
+        weekCard.appendChild(topicsList);
+        weekCard.appendChild(task);
+
+        roadmapResults.appendChild(weekCard);
+
+    });
+}
+
+
+// Generate Roadmap Button
+
+generateRoadmapButton.addEventListener("click", async function () {
+
+    if (!latestSkillGapData) {
+        roadmapStatus.textContent =
+            "Please complete Skill Analysis first.";
+        return;
+    }
+
+    const selectedRole = roadmapRole.value;
+
+    if (selectedRole !== latestSkillGapData.target_role) {
+        roadmapStatus.textContent =
+            "Please select the same role used in Skill Analysis.";
+        return;
+    }
+
+    const payload = {
+        target_role: latestSkillGapData.target_role,
+        missing_skills: latestSkillGapData.missing_skills
+    };
+
+    generateRoadmapButton.disabled = true;
+    generateRoadmapButton.textContent = "Generating...";
+    roadmapStatus.textContent = "CareerPilot is creating your learning plan...";
+    roadmapResults.innerHTML = "";
+
+    try {
+
+        const response = await fetch(ROADMAP_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Roadmap generation failed.");
+        }
+
+        displayRoadmap(data);
+
+        roadmapStatus.textContent = "Your learning roadmap is ready!";
+
+    } catch (error) {
+
+        roadmapStatus.textContent = "Error: " + error.message;
+        console.error("Roadmap error:", error);
+
+    } finally {
+
+        generateRoadmapButton.disabled = false;
+        generateRoadmapButton.textContent = "Generate Learning Roadmap";
+
+    }
+
 });
