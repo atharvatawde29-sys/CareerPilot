@@ -163,4 +163,25 @@ async function loadDashboard() {
     });
 }
 
+
+const refreshButton = document.getElementById("refresh-dashboard");
+const dashboardStatus = document.getElementById("dashboard-status");
+
+refreshButton.addEventListener("click", async () => {
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Refreshing...";
+    dashboardStatus.textContent = "Updating your dashboard...";
+
+    try {
+        await loadDashboard();
+        dashboardStatus.textContent = "Refresh completed.";
+    } catch (error) {
+        console.error("Dashboard refresh error:", error);
+        dashboardStatus.textContent = "Could not refresh dashboard.";
+    } finally {
+        refreshButton.disabled = false;
+        refreshButton.textContent = "Refresh Data";
+    }
+});
+
 loadDashboard();
