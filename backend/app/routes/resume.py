@@ -6,6 +6,10 @@ from pydantic import BaseModel
 from pypdf import PdfReader
 
 from app.services.resume_analysis_service import analyze_resume
+from app.database.repository import (
+    save_resume_analysis,
+    get_resume_analyses
+)
 
 router = APIRouter(
     prefix="/api/resume",
@@ -143,6 +147,7 @@ async def analyze_uploaded_resume(file: UploadFile = File(...)):
 
     try:
         analysis = analyze_resume(extracted_text)
+        save_resume_analysis(file.filename, analysis)
 
         return ResumeAnalysisResponse(
             filename=file.filename,
@@ -162,4 +167,17 @@ async def analyze_uploaded_resume(file: UploadFile = File(...)):
         raise HTTPException(
             status_code=502,
             detail="Resume analysis failed. Please try again."
+        )
+@router.get("/history")
+def resume_history():
+    try:
+        return {
+            "total": len(get_resume_analyses()),
+            "analyses": get_resume_analyses()
+        }
+    except Exception as exc:
+        print(f"Resume history error: {type(exc).__name__}")
+        raise HTTPException(
+            status_code=500,
+            detail="Could not retrieve resume history."
         )

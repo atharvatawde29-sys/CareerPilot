@@ -3,6 +3,7 @@ const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 const chatMessages = document.getElementById("chatMessages");
 const sendButton = document.getElementById("sendButton");
+
 let latestSkillGapData = null;
 
 const API_URL = "http://127.0.0.1:8000/api/ai/chat";
@@ -19,7 +20,6 @@ function addMessage(message, sender) {
         messageElement.classList.add("ai-message");
     }
 
-    // textContent safely displays text without interpreting HTML
     messageElement.textContent = message;
 
     chatMessages.appendChild(messageElement);
@@ -49,11 +49,9 @@ async function sendMessage(message) {
 
         const response = await fetch(API_URL, {
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 message: message
             })
@@ -122,6 +120,8 @@ userInput.addEventListener("keydown", function (event) {
     }
 
 });
+
+
 // ===================================
 // RESUME ANALYZER - FRONTEND
 // ===================================
@@ -132,6 +132,7 @@ const resumeStatus = document.getElementById("resumeStatus");
 const resumeResults = document.getElementById("resumeResults");
 
 const RESUME_API_URL = "http://127.0.0.1:8000/api/resume/analyze";
+
 
 function createResultCard(title, content) {
     const card = document.createElement("div");
@@ -157,6 +158,7 @@ function createResultCard(title, content) {
         }
 
         card.appendChild(list);
+
     } else {
         const paragraph = document.createElement("p");
         paragraph.textContent = content || "Not provided in the resume.";
@@ -165,6 +167,7 @@ function createResultCard(title, content) {
 
     return card;
 }
+
 
 function displayResumeAnalysis(data) {
     resumeResults.replaceChildren();
@@ -206,24 +209,22 @@ function displayResumeAnalysis(data) {
     );
 }
 
+
 analyzeResumeButton.addEventListener("click", async function () {
 
     const file = resumeFile.files[0];
 
-    // Check whether a file is selected
     if (!file) {
         resumeStatus.textContent = "Please select a PDF resume first.";
         return;
     }
 
-    // Check file type
     if (file.type !== "application/pdf" &&
         !file.name.toLowerCase().endsWith(".pdf")) {
         resumeStatus.textContent = "Please select a PDF file.";
         return;
     }
 
-    // Check file size (10 MB)
     if (file.size > 10 * 1024 * 1024) {
         resumeStatus.textContent = "File size must not exceed 10 MB.";
         return;
@@ -265,6 +266,8 @@ analyzeResumeButton.addEventListener("click", async function () {
         analyzeResumeButton.textContent = "Analyze Resume";
     }
 });
+
+
 // ===================================
 // SKILL GAP ANALYSIS - FRONTEND
 // ===================================
@@ -423,7 +426,11 @@ analyzeSkillsButton.addEventListener("click", async function () {
         analyzeSkillsButton.textContent = "Analyze Skills";
     }
 });
-// Learning Roadmap Elements
+
+
+// ===================================
+// LEARNING ROADMAP
+// ===================================
 
 const roadmapRole = document.getElementById("roadmapRole");
 const generateRoadmapButton = document.getElementById("generateRoadmapButton");
@@ -434,7 +441,6 @@ const ROADMAP_API_URL = "http://127.0.0.1:8000/api/roadmap/generate";
 
 
 // Display Generated Roadmap
-
 function displayRoadmap(data) {
 
     roadmapResults.innerHTML = "";
@@ -456,7 +462,6 @@ function displayRoadmap(data) {
     overviewCard.appendChild(duration);
 
     roadmapResults.appendChild(overviewCard);
-
 
     data.roadmap.forEach(function (week) {
 
@@ -496,7 +501,6 @@ function displayRoadmap(data) {
 
 
 // Generate Roadmap Button
-
 generateRoadmapButton.addEventListener("click", async function () {
 
     if (!latestSkillGapData) {
@@ -556,6 +560,8 @@ generateRoadmapButton.addEventListener("click", async function () {
     }
 
 });
+
+
 // ===================================
 // JOB MATCHING FUNCTIONALITY
 // ===================================
@@ -570,7 +576,6 @@ const JOB_MATCH_API = "http://127.0.0.1:8000/api/jobs/match";
 
 
 // Display Job Results
-
 function displayJobResults(jobs) {
 
     jobResults.innerHTML = "";
@@ -650,7 +655,6 @@ function displayJobResults(jobs) {
 
 
 // Find Matching Jobs
-
 findJobsButton.addEventListener("click", async function () {
 
     const file = jobResumeFile.files[0];
@@ -679,7 +683,6 @@ findJobsButton.addEventListener("click", async function () {
     try {
 
         // Step 1: Analyze Resume
-
         const formData = new FormData();
         formData.append("file", file);
 
@@ -704,7 +707,6 @@ findJobsButton.addEventListener("click", async function () {
         }
 
         // Step 2: Find Matching Jobs
-
         jobsStatus.textContent = "Finding suitable jobs...";
 
         const jobResponse = await fetch(JOB_MATCH_API, {
@@ -726,7 +728,6 @@ findJobsButton.addEventListener("click", async function () {
         }
 
         // Step 3: Display Results
-
         displayJobResults(jobData.jobs);
 
         jobsStatus.textContent =
@@ -748,6 +749,7 @@ findJobsButton.addEventListener("click", async function () {
 
 });
 
+
 // ===================================
 // AI MOCK INTERVIEW FUNCTIONALITY
 // ===================================
@@ -767,6 +769,7 @@ const INTERVIEW_QUESTION_API = "http://127.0.0.1:8000/api/interview/question";
 const INTERVIEW_EVALUATE_API = "http://127.0.0.1:8000/api/interview/evaluate";
 
 let currentInterviewQuestion = "";
+
 
 // Generate Interview Question
 startInterviewButton.addEventListener("click", async function () {
@@ -847,6 +850,7 @@ submitInterviewAnswer.addEventListener("click", async function () {
             },
             body: JSON.stringify({
                 target_role: interviewRole.value,
+                difficulty: interviewDifficulty.value,
                 question: currentInterviewQuestion,
                 answer: answer
             })

@@ -2,6 +2,10 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.services.roadmap_service import generate_learning_roadmap
+from app.database.repository import (
+    save_learning_roadmap,
+    get_learning_roadmaps
+)
 
 router = APIRouter(
     prefix="/api/roadmap",
@@ -37,6 +41,7 @@ def create_roadmap(request: RoadmapRequest):
             request.target_role,
             request.missing_skills
         )
+        save_learning_roadmap(request.target_role, result)
 
         return RoadmapResponse(**result)
 
@@ -52,4 +57,21 @@ def create_roadmap(request: RoadmapRequest):
         raise HTTPException(
             status_code=502,
             detail="Could not generate the learning roadmap."
+        )
+    
+@router.get("/history")
+def roadmap_history():
+    try:
+        roadmaps = get_learning_roadmaps()
+
+        return {
+            "total": len(roadmaps),
+            "roadmaps": roadmaps
+        }
+
+    except Exception as exc:
+        print(f"Roadmap history error: {type(exc).__name__}")
+        raise HTTPException(
+            status_code=500,
+            detail="Could not retrieve roadmap history."
         )

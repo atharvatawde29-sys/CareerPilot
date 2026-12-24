@@ -5,6 +5,12 @@ from app.services.skill_gap_service import analyze_skill_gap
 from app.services.resume_analysis_service import analyze_resume
 from app.routes.resume import extract_resume_text, MAX_FILE_SIZE
 
+from app.database.repository import (
+    save_skill_analysis,
+    get_skill_analyses
+)
+
+
 router = APIRouter(
     prefix="/api/skills",
     tags=["Skill Gap Analysis"]
@@ -79,6 +85,8 @@ async def analyze_resume_skills(
             target_role
         )
 
+        save_skill_analysis(result)
+
         return {
             "candidate_summary": resume_data.get("candidate_summary", ""),
             **result
@@ -98,4 +106,20 @@ async def analyze_resume_skills(
         raise HTTPException(
             status_code=502,
             detail="Resume skill analysis failed."
+        )
+@router.get("/history")
+def skill_analysis_history():
+    try:
+        analyses = get_skill_analyses()
+
+        return {
+            "total": len(analyses),
+            "analyses": analyses
+        }
+
+    except Exception as exc:
+        print(f"Skill history error: {type(exc).__name__}")
+        raise HTTPException(
+            status_code=500,
+            detail="Could not retrieve skill analysis history."
         )

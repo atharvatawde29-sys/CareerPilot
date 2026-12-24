@@ -7,6 +7,7 @@ from app.routes.resume import router as resume_router
 from app.routes.roadmap import router as roadmap_router
 from app.routes.jobs import router as jobs_router
 from app.routes.interview import router as interview_router
+from app.database.database import create_tables
 
 
 app = FastAPI(
@@ -15,6 +16,11 @@ app = FastAPI(
     version="1.0.0"
 )
 
+@app.on_event("startup")
+def startup_event():
+    create_tables()
+    print("CareerPilot database initialized successfully!")
+    
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
