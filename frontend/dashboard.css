@@ -1,0 +1,144 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1e293b;
+}
+
+/* Header */
+.dashboard-header {
+    background: #111827;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header h1 {
+    font-size: 26px;
+    color: #60a5fa;
+}
+
+.dashboard-header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.dashboard-header a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.dashboard-header a:hover {
+    color: #60a5fa;
+}
+
+/* Main container */
+.dashboard-container {
+    width: 84%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* Welcome section */
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.welcome-section h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #64748b;
+}
+
+/* Statistics cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* Recent activity */
+.activity-section {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.activity-section h2 {
+    margin-bottom: 20px;
+}
+
+.activity-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.activity-item p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .dashboard-container {
+        width: 90%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
