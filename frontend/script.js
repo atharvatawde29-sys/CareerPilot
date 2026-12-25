@@ -860,6 +860,7 @@ startInterviewButton.addEventListener("click", async function () {
 });
 
 
+
 // Evaluate Interview Answer
 submitInterviewAnswer.addEventListener("click", async function () {
 
@@ -884,9 +885,9 @@ submitInterviewAnswer.addEventListener("click", async function () {
     try {
         const response = await fetch(INTERVIEW_EVALUATE_API, {
             method: "POST",
-            headers: {
+            headers: getAuthHeaders({
                 "Content-Type": "application/json"
-            },
+            }),
             body: JSON.stringify({
                 target_role: interviewRole.value,
                 difficulty: interviewDifficulty.value,
@@ -894,6 +895,8 @@ submitInterviewAnswer.addEventListener("click", async function () {
                 answer: answer
             })
         });
+
+        handleAuthError(response);
 
         const data = await response.json();
 
@@ -908,11 +911,13 @@ submitInterviewAnswer.addEventListener("click", async function () {
     } catch (error) {
         interviewStatus.textContent = "Error: " + error.message;
         console.error("Interview evaluation error:", error);
+
     } finally {
         submitInterviewAnswer.disabled = false;
         submitInterviewAnswer.textContent = "Submit Answer";
     }
 });
+
 
 
 // Display AI Feedback
