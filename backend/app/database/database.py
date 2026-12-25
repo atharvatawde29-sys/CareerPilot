@@ -6,7 +6,18 @@ def create_tables():
     connection = get_connection()
     cursor = connection.cursor()
 
-    # Store resume analysis results
+    # Users table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            full_name TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    # Resume analysis table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS resume_analyses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,7 +31,7 @@ def create_tables():
         )
     """)
 
-    # Store skill gap analysis results
+    # Skill analysis table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS skill_analyses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -32,7 +43,7 @@ def create_tables():
         )
     """)
 
-    # Store generated learning roadmaps
+    # Learning roadmap table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS learning_roadmaps (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -42,7 +53,7 @@ def create_tables():
         )
     """)
 
-    # Store mock interview questions and feedback
+    # Mock interview table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS interview_sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -55,6 +66,30 @@ def create_tables():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+
+    # Add user ownership columns to existing tables.
+    # Existing records remain intact with user_id = NULL.
+    tables = [
+        "resume_analyses",
+        "skill_analyses",
+        "learning_roadmaps",
+        "interview_sessions"
+    ]
+
+    for table in tables:
+        cursor.execute(f"PRAGMA table_info({table})")
+        columns = [row["name"] for row in cursor.fetchall()]
+
+        if "user_id" not in columns:
+            cursor.execute(f"""
+                ALTER TABLE {table}
+                ADD COLUMN user_id INTEGER REFERENCES users(id)
+            """)
+
+        cursor.execute(f"""
+            CREATE INDEX IF NOT EXISTS idx_{table}_user_id
+            ON {table}(user_id)
+        """)
 
     connection.commit()
     connection.close()

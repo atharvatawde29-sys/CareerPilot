@@ -6,3 +6,5 @@ httpx
 groq
 pypdf
 python-multipart
+pwdlib[argon2]
+PyJWT

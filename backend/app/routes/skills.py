@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, UploadFile, File
+from fastapi import APIRouter, HTTPException, UploadFile, File, Depends
 from pydantic import BaseModel, Field
 
 from app.services.skill_gap_service import analyze_skill_gap
@@ -9,7 +9,7 @@ from app.database.repository import (
     save_skill_analysis,
     get_skill_analyses
 )
-
+from app.auth.auth import get_current_user
 
 router = APIRouter(
     prefix="/api/skills",
@@ -31,7 +31,10 @@ class SkillGapResponse(BaseModel):
 
 
 @router.post("/analyze", response_model=SkillGapResponse)
-def analyze_skills(request: SkillGapRequest):
+def analyze_skills(
+    request: SkillGapRequest,
+    current_user: dict = Depends(get_current_user)
+):
     try:
         result = analyze_skill_gap(
             request.candidate_skills,
@@ -53,7 +56,8 @@ def analyze_skills(request: SkillGapRequest):
 @router.post("/analyze-resume")
 async def analyze_resume_skills(
     file: UploadFile = File(...),
-    target_role: str = "Python Developer"
+    target_role: str = "Python Developer",
+    current_user: dict = Depends(get_current_user)
 ):
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(
@@ -85,8 +89,7 @@ async def analyze_resume_skills(
             target_role
         )
 
-        save_skill_analysis(result)
-
+        save_skill_analysis(current_user["id"], result)
         return {
             "candidate_summary": resume_data.get("candidate_summary", ""),
             **result
@@ -108,9 +111,11 @@ async def analyze_resume_skills(
             detail="Resume skill analysis failed."
         )
 @router.get("/history")
-def skill_analysis_history():
+def skill_analysis_history(
+    current_user: dict = Depends(get_current_user)
+):
     try:
-        analyses = get_skill_analyses()
+        analyses = get_skill_analyses(current_user["id"])
 
         return {
             "total": len(analyses),
@@ -119,6 +124,7 @@ def skill_analysis_history():
 
     except Exception as exc:
         print(f"Skill history error: {type(exc).__name__}")
+
         raise HTTPException(
             status_code=500,
             detail="Could not retrieve skill analysis history."

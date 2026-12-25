@@ -1,7 +1,7 @@
 
 from io import BytesIO
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, File, HTTPException, UploadFile, Depends
 from pydantic import BaseModel
 from pypdf import PdfReader
 
@@ -10,6 +10,7 @@ from app.database.repository import (
     save_resume_analysis,
     get_resume_analyses
 )
+from app.auth.auth import get_current_user
 
 router = APIRouter(
     prefix="/api/resume",
@@ -93,7 +94,10 @@ def extract_resume_text(file_content: bytes) -> tuple[str, int]:
 
 
 @router.post("/upload")
-async def upload_resume(file: UploadFile = File(...)):
+async def upload_resume(
+    file: UploadFile = File(...),
+    current_user: dict = Depends(get_current_user)
+):
 
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(
@@ -125,7 +129,10 @@ async def upload_resume(file: UploadFile = File(...)):
     "/analyze",
     response_model=ResumeAnalysisResponse
 )
-async def analyze_uploaded_resume(file: UploadFile = File(...)):
+async def analyze_uploaded_resume(
+    file: UploadFile = File(...),
+    current_user: dict = Depends(get_current_user)
+):
 
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(
@@ -147,7 +154,7 @@ async def analyze_uploaded_resume(file: UploadFile = File(...)):
 
     try:
         analysis = analyze_resume(extracted_text)
-        save_resume_analysis(file.filename, analysis)
+        save_resume_analysis(current_user["id"], file.filename, analysis)
 
         return ResumeAnalysisResponse(
             filename=file.filename,
@@ -169,7 +176,24 @@ async def analyze_uploaded_resume(file: UploadFile = File(...)):
             detail="Resume analysis failed. Please try again."
         )
 @router.get("/history")
-def resume_history():
+def resume_history(
+    current_user: dict = Depends(get_current_user)
+):
+    try:
+        analyses = get_resume_analyses(current_user["id"])
+
+        return {
+            "total": len(analyses),
+            "analyses": analyses
+        }
+
+    except Exception as exc:
+        print(f"Resume history error: {type(exc).__name__}")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Could not retrieve resume history."
+        )
     try:
         return {
             "total": len(get_resume_analyses()),

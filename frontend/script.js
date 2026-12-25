@@ -1,4 +1,32 @@
 
+// ===================================
+// AUTHENTICATION HELPER
+// ===================================
+
+function getAuthHeaders(extraHeaders = {}) {
+    const token = sessionStorage.getItem("careerpilot_token");
+
+    if (!token) {
+        window.location.href = "login.html";
+        throw new Error("Please log in to continue.");
+    }
+
+    return {
+        ...extraHeaders,
+        "Authorization": `Bearer ${token}`
+    };
+}
+
+function handleAuthError(response) {
+    if (response.status === 401) {
+        sessionStorage.removeItem("careerpilot_token");
+        sessionStorage.removeItem("careerpilot_user");
+        window.location.href = "login.html";
+
+        throw new Error("Your session has expired. Please log in again.");
+    }
+}
+
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 const chatMessages = document.getElementById("chatMessages");
@@ -49,13 +77,14 @@ async function sendMessage(message) {
 
         const response = await fetch(API_URL, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: getAuthHeaders({
+    "Content-Type": "application/json"
+}),
             body: JSON.stringify({
                 message: message
             })
         });
+        handleAuthError(response);
 
         const data = await response.json();
 
@@ -239,10 +268,13 @@ analyzeResumeButton.addEventListener("click", async function () {
     resumeResults.replaceChildren();
 
     try {
-        const response = await fetch(RESUME_API_URL, {
-            method: "POST",
-            body: formData
-        });
+       const response = await fetch(RESUME_API_URL, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: formData
+});
+
+handleAuthError(response);
 
         const data = await response.json();
 
@@ -397,13 +429,15 @@ analyzeSkillsButton.addEventListener("click", async function () {
 
     try {
         const response = await fetch(
-            `${SKILL_API_URL}?target_role=${encodeURIComponent(selectedRole)}`,
-            {
-                method: "POST",
-                body: formData
-            }
-        );
+    `${SKILL_API_URL}?target_role=${encodeURIComponent(selectedRole)}`,
+    {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: formData
+    }
+);
 
+handleAuthError(response);
         const data = await response.json();
 
         if (!response.ok) {
@@ -531,11 +565,12 @@ generateRoadmapButton.addEventListener("click", async function () {
 
         const response = await fetch(ROADMAP_API_URL, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: getAuthHeaders({
+    "Content-Type": "application/json"
+}),
             body: JSON.stringify(payload)
         });
+        handleAuthError(response);
 
         const data = await response.json();
 
@@ -688,8 +723,10 @@ findJobsButton.addEventListener("click", async function () {
 
         const resumeResponse = await fetch(JOB_RESUME_API, {
             method: "POST",
+            headers: getAuthHeaders(),
             body: formData
         });
+        handleAuthError(resumeResponse);
 
         const resumeData = await resumeResponse.json();
 
@@ -711,13 +748,14 @@ findJobsButton.addEventListener("click", async function () {
 
         const jobResponse = await fetch(JOB_MATCH_API, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: getAuthHeaders({
+    "Content-Type": "application/json"
+}),
             body: JSON.stringify({
                 candidate_skills: candidateSkills
             })
         });
+        handleAuthError(jobResponse);
 
         const jobData = await jobResponse.json();
 
@@ -787,14 +825,15 @@ startInterviewButton.addEventListener("click", async function () {
     try {
         const response = await fetch(INTERVIEW_QUESTION_API, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+           headers: getAuthHeaders({
+    "Content-Type": "application/json"
+}),
             body: JSON.stringify({
                 target_role: selectedRole,
                 difficulty: selectedDifficulty
             })
         });
+        handleAuthError(response);
 
         const data = await response.json();
 

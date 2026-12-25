@@ -1,8 +1,27 @@
 
 const API_BASE = "http://127.0.0.1:8000";
 
+// Check whether the user is logged in
+const token = sessionStorage.getItem("careerpilot_token");
+
+if (!token) {
+    window.location.href = "login.html";
+}
+
 async function fetchHistory(endpoint) {
-    const response = await fetch(`${API_BASE}${endpoint}`);
+    const response = await fetch(`${API_BASE}${endpoint}`, {
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    if (response.status === 401) {
+        sessionStorage.removeItem("careerpilot_token");
+        sessionStorage.removeItem("careerpilot_user");
+
+        window.location.href = "login.html";
+        throw new Error("Session expired. Please log in again.");
+    }
 
     if (!response.ok) {
         throw new Error(`Failed to load ${endpoint}`);
