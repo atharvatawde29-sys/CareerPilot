@@ -1,5 +1,5 @@
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://careerpilot-ioxt.onrender.com";
 
 // Check whether the user is logged in
 const token = sessionStorage.getItem("careerpilot_token");

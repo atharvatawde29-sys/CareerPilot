@@ -34,7 +34,7 @@ const sendButton = document.getElementById("sendButton");
 
 let latestSkillGapData = null;
 
-const API_URL = "http://127.0.0.1:8000/api/ai/chat";
+const API_URL = "https://careerpilot-ioxt.onrender.com/api/ai/chat";
 
 
 function addMessage(message, sender) {
@@ -160,7 +160,7 @@ const analyzeResumeButton = document.getElementById("analyzeResumeButton");
 const resumeStatus = document.getElementById("resumeStatus");
 const resumeResults = document.getElementById("resumeResults");
 
-const RESUME_API_URL = "http://127.0.0.1:8000/api/resume/analyze";
+const RESUME_API_URL = "https://careerpilot-ioxt.onrender.com/api/resume/analyze";
 
 
 function createResultCard(title, content) {
@@ -310,7 +310,7 @@ const analyzeSkillsButton = document.getElementById("analyzeSkillsButton");
 const skillStatus = document.getElementById("skillStatus");
 const skillResults = document.getElementById("skillResults");
 
-const SKILL_API_URL = "http://127.0.0.1:8000/api/skills/analyze-resume";
+const SKILL_API_URL = "https://careerpilot-ioxt.onrender.com/api/skills/analyze-resume";
 
 
 function createSkillCard(title, items) {
@@ -471,7 +471,7 @@ const generateRoadmapButton = document.getElementById("generateRoadmapButton");
 const roadmapStatus = document.getElementById("roadmapStatus");
 const roadmapResults = document.getElementById("roadmapResults");
 
-const ROADMAP_API_URL = "http://127.0.0.1:8000/api/roadmap/generate";
+const ROADMAP_API_URL = "https://careerpilot-ioxt.onrender.com/api/roadmap/generate";
 
 
 // Display Generated Roadmap
@@ -606,8 +606,8 @@ const findJobsButton = document.getElementById("findJobsButton");
 const jobsStatus = document.getElementById("jobsStatus");
 const jobResults = document.getElementById("jobResults");
 
-const JOB_RESUME_API = "http://127.0.0.1:8000/api/resume/analyze";
-const JOB_MATCH_API = "http://127.0.0.1:8000/api/jobs/match";
+const JOB_RESUME_API = "https://careerpilot-ioxt.onrender.com/api/resume/analyze";
+const JOB_MATCH_API = "https://careerpilot-ioxt.onrender.com/api/jobs/match";
 
 
 // Display Job Results
@@ -803,8 +803,8 @@ const interviewQuestion = document.getElementById("interviewQuestion");
 const interviewAnswer = document.getElementById("interviewAnswer");
 const interviewFeedback = document.getElementById("interviewFeedback");
 
-const INTERVIEW_QUESTION_API = "http://127.0.0.1:8000/api/interview/question";
-const INTERVIEW_EVALUATE_API = "http://127.0.0.1:8000/api/interview/evaluate";
+const INTERVIEW_QUESTION_API = "https://careerpilot-ioxt.onrender.com/api/interview/question";
+const INTERVIEW_EVALUATE_API = "https://careerpilot-ioxt.onrender.com/api/interview/evaluate";
 
 let currentInterviewQuestion = "";
 
