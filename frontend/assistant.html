@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Assistant | CareerPilot</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assistant.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">Career<span>Pilot</span></div>
+
+        <p class="nav-heading">MENU</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="assistant.html" class="active">AI Career Assistant</a>
+            <a href="resume.html">Resume Analyzer</a>
+            <a href="skills.html">Skill Gap Analysis</a>
+            <a href="jobs.html">Job Matching</a>
+            <a href="roadmap.html">Learning Roadmap</a>
+            <a href="interview.html">AI Mock Interview</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">Log Out</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+
+            <div>
+                <p class="eyebrow">CAREERPILOT / AI ASSISTANT</p>
+                <h2>AI Career Assistant</h2>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <p class="eyebrow">YOUR PERSONAL CAREER GUIDE</p>
+
+            <h1>Let's build your future together.</h1>
+
+            <p>
+                Ask questions, explore career opportunities, improve your skills
+                and get practical guidance from your AI career assistant.
+            </p>
+        </section>
+
+        <section class="chat-card">
+
+            <div class="chat-header">
+                <div class="assistant-avatar">✦</div>
+
+                <div>
+                    <h2>CareerPilot AI</h2>
+                    <p>Your personal career assistant</p>
+                </div>
+
+                <span class="online-status">● Online</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+                <div class="message assistant-message">
+                    <div class="message-avatar">✦</div>
+
+                    <div class="message-content">
+                        <p>
+                            Hello! I'm your CareerPilot AI assistant.
+                            I can help you with career planning, internships,
+                            technical skills, resume improvements and interview
+                            preparation.
+                        </p>
+                        <p>What would you like to explore today?</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="suggestion-area">
+                <p>TRY ASKING</p>
+
+                <div class="suggestion-buttons">
+                    <button type="button" class="suggestion-btn">
+                        How do I prepare for internships?
+                    </button>
+
+                    <button type="button" class="suggestion-btn">
+                        Which skills should I learn?
+                    </button>
+
+                    <button type="button" class="suggestion-btn">
+                        Help me prepare for interviews
+                    </button>
+                </div>
+            </div>
+
+            <form id="chatForm" class="chat-input-area">
+
+                <textarea
+                    id="messageInput"
+                    rows="1"
+                    placeholder="Ask anything about your career..."
+                    aria-label="Your message"
+                    required
+                ></textarea>
+
+                <button type="submit" id="sendBtn">
+                    Send
+                </button>
+
+            </form>
+
+            <p class="chat-disclaimer">
+                AI responses can contain mistakes. Verify important career information.
+            </p>
+
+        </section>
+
+        <div id="statusMessage" class="status-message"
+             role="status" aria-live="polite"></div>
+
+    </main>
+
+    <script src="assistant.js"></script>
+
+</body>
+</html>
