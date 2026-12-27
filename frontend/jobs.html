@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Matching | CareerPilot</title>
+    <link rel="stylesheet" href="jobs.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">Career<span>Pilot</span></div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="assistant.html">AI Assistant</a>
+            <a href="resume.html">Resume Analyzer</a>
+            <a href="skills.html">Skill Gap Analysis</a>
+            <a href="jobs.html" class="active">Job Matching</a>
+            <a href="roadmap.html">Learning Roadmap</a>
+            <a href="interview.html">Mock Interview</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuButton" class="menu-button">☰</button>
+            <div>
+                <h2>Job Matching</h2>
+                <p>Find opportunities that match your skills.</p>
+            </div>
+            <div id="profileName">Welcome!</div>
+        </header>
+
+        <section class="page-heading">
+            <h1>Find Your Career Opportunities</h1>
+            <p>Upload your resume and discover jobs that match your skill set.</p>
+        </section>
+
+        <section class="upload-card">
+            <h2>Analyze Your Job Matches</h2>
+            <p>Upload your PDF resume to find suitable opportunities.</p>
+
+            <label for="jobResumeFile">Upload Resume (PDF)</label>
+            <input type="file" id="jobResumeFile" accept=".pdf,application/pdf">
+
+            <button type="button" id="findJobsButton">Find Matching Jobs</button>
+
+            <p id="jobStatus" role="status"></p>
+        </section>
+
+        <section class="results-section">
+            <div class="results-heading">
+                <h2>Recommended Jobs</h2>
+                <p id="jobCount">Your matching opportunities will appear here.</p>
+            </div>
+
+            <div id="jobResults" class="job-grid"></div>
+        </section>
+
+        <footer>
+            <p>CareerPilot — Your career journey starts here.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="jobs.js"></script>
+</body>
+</html>
