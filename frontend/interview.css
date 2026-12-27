@@ -438,3 +438,110 @@ textarea::placeholder {
         flex-direction: column;
     }
 }
+
+/* Interview History */
+
+.history-section {
+    margin-top: 25px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.history-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.history-refresh {
+    padding: 10px 15px;
+    border: 1px solid var(--line);
+    background: var(--olive-pale);
+    color: var(--olive-dark);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.history-refresh:hover {
+    background: var(--olive);
+    color: white;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-empty {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+}
+
+.history-item h3 {
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.history-item p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.history-score {
+    min-width: 65px;
+    text-align: center;
+    color: var(--olive-dark);
+    font-family: "Manrope", sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.history-score small {
+    display: block;
+    color: var(--muted);
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.history-refresh:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-item {
+        align-items: flex-start;
+    }
+}

@@ -272,3 +272,122 @@ document.getElementById("logoutBtn").addEventListener("click", function () {
 
     window.location.href = "login.html";
 });
+
+// =====================================
+// INTERVIEW HISTORY
+// =====================================
+
+const historyList = document.getElementById("historyList");
+const historyCount = document.getElementById("historyCount");
+const refreshHistoryBtn = document.getElementById("refreshHistoryBtn");
+
+async function loadInterviewHistory() {
+    refreshHistoryBtn.disabled = true;
+    refreshHistoryBtn.textContent = "Loading...";
+
+    historyCount.textContent = "Loading your interview history...";
+    historyList.replaceChildren();
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/api/interview/history`,
+            {
+                method: "GET",
+                headers: getAuthHeaders()
+            }
+        );
+
+        const data = await readResponse(response);
+
+        const sessions = Array.isArray(data.sessions)
+            ? data.sessions
+            : [];
+
+        historyCount.textContent =
+            `${sessions.length} previous interview attempt(s)`;
+
+        if (sessions.length === 0) {
+            const emptyMessage = document.createElement("p");
+            emptyMessage.className = "history-empty";
+            emptyMessage.textContent =
+                "No interview attempts found. Complete your first mock interview to see it here.";
+
+            historyList.appendChild(emptyMessage);
+            return;
+        }
+
+        sessions.forEach(session => {
+            const card = document.createElement("div");
+            card.className = "history-item";
+
+            const details = document.createElement("div");
+
+            const heading = document.createElement("h3");
+            heading.textContent = session.target_role || "Interview Practice";
+
+            const information = document.createElement("p");
+            information.textContent =
+                `${session.difficulty || "N/A"} Level`;
+
+            const date = document.createElement("p");
+
+            if (session.created_at) {
+                const parsedDate = new Date(session.created_at);
+                date.textContent = Number.isNaN(parsedDate.getTime())
+                    ? String(session.created_at)
+                    : parsedDate.toLocaleString();
+            } else {
+                date.textContent = "Date unavailable";
+            }
+
+            details.append(heading, information, date);
+
+            const scoreElement = document.createElement("div");
+            scoreElement.className = "history-score";
+
+            let evaluation = session.evaluation;
+
+            if (typeof evaluation === "string") {
+                try {
+                    evaluation = JSON.parse(evaluation);
+                } catch {
+                    evaluation = {};
+                }
+            }
+
+            const score =
+                session.score ?? evaluation?.score;
+
+            scoreElement.textContent =
+                score !== undefined && score !== null
+                    ? String(score)
+                    : "—";
+
+            const scoreLabel = document.createElement("small");
+            scoreLabel.textContent = "Score / 100";
+            scoreElement.appendChild(scoreLabel);
+
+            card.append(details, scoreElement);
+            historyList.appendChild(card);
+        });
+
+    } catch (error) {
+        historyCount.textContent = "Could not load interview history.";
+
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "history-empty";
+        errorMessage.textContent = error.message;
+
+        historyList.appendChild(errorMessage);
+
+    } finally {
+        refreshHistoryBtn.disabled = false;
+        refreshHistoryBtn.textContent = "Refresh History";
+    }
+}
+
+// Refresh history manually
+refreshHistoryBtn.addEventListener("click", loadInterviewHistory);
+
+// Load history when the page opens
+loadInterviewHistory();
