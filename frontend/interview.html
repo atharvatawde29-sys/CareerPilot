@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mock Interview | CareerPilot</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="interview.css">
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">Career<span>Pilot</span></div>
+
+        <p class="nav-heading">MENU</p>
+
+        <nav class="navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="resume.html">Resume Analyzer</a>
+            <a href="skills.html">Skill Gap Analysis</a>
+            <a href="jobs.html">Job Matching</a>
+            <a href="roadmap.html">Learning Roadmap</a>
+            <a href="interview.html" class="active">AI Mock Interview</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">Log Out</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+            <div>
+                <p class="eyebrow">CAREERPILOT / PRACTICE</p>
+                <h2>AI Mock Interview</h2>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">PREPARE WITH CONFIDENCE</p>
+                <h1>Practice. Improve. Succeed.</h1>
+                <p>Prepare for real interviews with AI-generated questions and personalized feedback.</p>
+            </div>
+        </section>
+
+        <section class="interview-layout">
+
+            <div class="interview-card setup-card">
+                <div class="section-heading">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h2>Interview Setup</h2>
+                        <p>Choose your role and difficulty level.</p>
+                    </div>
+                </div>
+
+                <form id="interviewForm">
+
+                    <label for="targetRole">Target Job Role</label>
+                    <select id="targetRole" required>
+                        <option value="">Select your target role</option>
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                        <option value="Software Engineer">Software Engineer</option>
+                    </select>
+
+                    <label for="difficulty">Difficulty Level</label>
+                    <select id="difficulty" required>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+
+                    <button type="submit" id="generateBtn" class="primary-btn">
+                        Generate Interview Question
+                    </button>
+                </form>
+            </div>
+
+            <div class="interview-card question-card">
+                <div class="section-heading">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h2>Your Interview Question</h2>
+                        <p>Think carefully and write your answer.</p>
+                    </div>
+                </div>
+
+                <div id="questionContainer" class="question-container">
+                    <div class="empty-state">
+                        <span class="empty-icon">✦</span>
+                        <h3>Ready to begin?</h3>
+                        <p>Select your role and generate your first interview question.</p>
+                    </div>
+                </div>
+
+                <form id="answerForm">
+                    <label for="answerInput">Your Answer</label>
+                    <textarea id="answerInput" rows="6"
+                        placeholder="Write your answer here..." disabled required></textarea>
+
+                    <button type="submit" id="submitAnswerBtn" class="primary-btn" disabled>
+                        Submit Answer for Feedback
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+        <section id="feedbackSection" class="interview-card feedback-card" hidden>
+            <div class="section-heading">
+                <span class="step-number">03</span>
+                <div>
+                    <h2>Your Interview Feedback</h2>
+                    <p>Review your performance and identify areas to improve.</p>
+                </div>
+            </div>
+
+            <div class="score-container">
+                <div class="score-circle">
+                    <span id="scoreValue">0</span>
+                    <small>/ 100</small>
+                </div>
+                <div>
+                    <h3>Your Performance Score</h3>
+                    <p id="feedbackSummary">Your feedback will appear here.</p>
+                </div>
+            </div>
+
+            <div class="feedback-grid">
+                <div class="feedback-item">
+                    <h3>Strengths</h3>
+                    <ul id="strengthsList"></ul>
+                </div>
+
+                <div class="feedback-item">
+                    <h3>Areas to Improve</h3>
+                    <ul id="improvementsList"></ul>
+                </div>
+            </div>
+
+            <div class="suggested-answer">
+                <h3>Suggested Answer</h3>
+                <p id="suggestedAnswer"></p>
+            </div>
+
+            <button id="nextQuestionBtn" class="primary-btn">
+                Practice Another Question
+            </button>
+        </section>
+
+        <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+    </main>
+
+    <script src="interview.js"></script>
+</body>
+</html>
