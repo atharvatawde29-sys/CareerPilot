@@ -1,70 +1,165 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f3ea">
     <title>CareerPilot | Dashboard</title>
-
     <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html" aria-label="CareerPilot home">
+                <span class="brand-mark">C</span>
+                <span>CareerPilot<small>YOUR CAREER COMPANION</small></span>
+            </a>
 
-    <header class="dashboard-header">
-        <h1>CareerPilot</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-        </nav>
-    </header>
+            <div class="sidebar-label">WORKSPACE</div>
+            <nav class="side-nav" aria-label="Main navigation">
+                <a class="nav-link active" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="resume.html"><span class="nav-icon">▤</span>Resume Analyzer</a>
+                <a class="nav-link" href="skills.html"><span class="nav-icon">◇</span>Skill Gap Analyzer</a>
+                <a class="nav-link" href="roadmap.html"><span class="nav-icon">⌁</span>Learning Roadmap</a>
+                <a class="nav-link" href="jobs.html"><span class="nav-icon">▣</span>Job Matching</a>
+                <a class="nav-link" href="interview.html"><span class="nav-icon">◉</span>Mock Interview</a>
+                <a class="nav-link" href="assistant.html"><span class="nav-icon">✳</span>AI Career Assistant</a>
+            </nav>
 
-    <main class="dashboard-container">
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-spark">✦</span>
+                    <strong>Small steps, big growth.</strong>
+                    <p>Your next opportunity starts with consistent preparation.</p>
+                </div>
+                <a class="nav-link home-link" href="index.html"><span class="nav-icon">↗</span>Visit website</a>
+                <button class="logout-button" id="logout-button" type="button"><span class="nav-icon">⇥</span>Log out</button>
+            </div>
+        </aside>
 
-        
-<section class="welcome-section">
-    <div>
-        <h2>Welcome to Your Dashboard</h2>
-        <p>Track your career preparation and progress in one place.</p>
+        <main class="main-area">
+            <header class="topbar">
+                <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+                <div class="breadcrumb">Workspace <span>/</span> <strong>Dashboard</strong></div>
+                <div class="topbar-right">
+                    <span class="today-label" id="today-label"></span>
+                    <div class="avatar" id="user-avatar">U</div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <section class="welcome-section">
+                    <div>
+                        <p class="eyebrow">YOUR CAREER OVERVIEW</p>
+                        <h1>Welcome back, <span id="user-name">there</span> <span class="wave">✦</span></h1>
+                        <p class="welcome-copy">Keep building your skills. Your next opportunity is one step closer.</p>
+                    </div>
+                    <button class="refresh-button" id="refresh-dashboard" type="button"><span>↻</span> Refresh data</button>
+                </section>
+
+                <div class="status-line" id="dashboard-status" role="status" aria-live="polite">Your career activity at a glance.</div>
+
+                <section class="stats-grid" aria-label="Your activity statistics">
+                    <article class="stat-card stat-cream">
+                        <div class="stat-top"><span class="stat-icon">▤</span><span class="stat-tag">RESUME</span></div>
+                        <p class="stat-number" id="resume-count">0</p>
+                        <h2>Resume analyses</h2>
+                        <p class="stat-description">Your resume reviews</p>
+                    </article>
+                    <article class="stat-card stat-sage">
+                        <div class="stat-top"><span class="stat-icon">◇</span><span class="stat-tag">SKILLS</span></div>
+                        <p class="stat-number" id="skill-count">0</p>
+                        <h2>Skill gap analyses</h2>
+                        <p class="stat-description">Your skill assessments</p>
+                    </article>
+                    <article class="stat-card stat-peach">
+                        <div class="stat-top"><span class="stat-icon">⌁</span><span class="stat-tag">LEARNING</span></div>
+                        <p class="stat-number" id="roadmap-count">0</p>
+                        <h2>Learning roadmaps</h2>
+                        <p class="stat-description">Plans created for you</p>
+                    </article>
+                    <article class="stat-card stat-lavender">
+                        <div class="stat-top"><span class="stat-icon">◉</span><span class="stat-tag">PRACTICE</span></div>
+                        <p class="stat-number" id="interview-count">0</p>
+                        <h2>Mock interviews</h2>
+                        <p class="stat-description">Practice sessions completed</p>
+                    </article>
+                </section>
+
+                <section class="section-heading">
+                    <div>
+                        <p class="eyebrow">TOOLS FOR YOUR NEXT STEP</p>
+                        <h2>Explore your workspace</h2>
+                        <p>Choose a tool and keep moving towards your career goals.</p>
+                    </div>
+                </section>
+
+                <section class="feature-grid" aria-label="CareerPilot features">
+                    <a class="feature-card" href="resume.html">
+                        <span class="feature-icon icon-cream">▤</span>
+                        <span class="feature-arrow">↗</span>
+                        <h3>Resume Analyzer</h3>
+                        <p>Understand your resume strengths and discover areas to improve.</p>
+                        <span class="feature-link">Analyze resume <b>→</b></span>
+                    </a>
+                    <a class="feature-card" href="skills.html">
+                        <span class="feature-icon icon-sage">◇</span>
+                        <span class="feature-arrow">↗</span>
+                        <h3>Skill Gap Analyzer</h3>
+                        <p>Compare your current skills with the role you want to pursue.</p>
+                        <span class="feature-link">Check skill gaps <b>→</b></span>
+                    </a>
+                    <a class="feature-card" href="roadmap.html">
+                        <span class="feature-icon icon-peach">⌁</span>
+                        <span class="feature-arrow">↗</span>
+                        <h3>Learning Roadmap</h3>
+                        <p>Get a structured learning plan to work towards your target role.</p>
+                        <span class="feature-link">View roadmap <b>→</b></span>
+                    </a>
+                    <a class="feature-card" href="jobs.html">
+                        <span class="feature-icon icon-lavender">▣</span>
+                        <span class="feature-arrow">↗</span>
+                        <h3>Job Matching</h3>
+                        <p>Explore opportunities that align with your skills and interests.</p>
+                        <span class="feature-link">Find matches <b>→</b></span>
+                    </a>
+                    <a class="feature-card" href="interview.html">
+                        <span class="feature-icon icon-sage">◉</span>
+                        <span class="feature-arrow">↗</span>
+                        <h3>AI Mock Interview</h3>
+                        <p>Practice interview questions and get feedback on your answers.</p>
+                        <span class="feature-link">Start practicing <b>→</b></span>
+                    </a>
+                    <a class="feature-card" href="assistant.html">
+                        <span class="feature-icon icon-peach">✳</span>
+                        <span class="feature-arrow">↗</span>
+                        <h3>AI Career Assistant</h3>
+                        <p>Ask career questions and get practical, personalized guidance.</p>
+                        <span class="feature-link">Talk to assistant <b>→</b></span>
+                    </a>
+                </section>
+
+                <section class="activity-section">
+                    <div class="activity-heading">
+                        <div>
+                            <p class="eyebrow">KEEP TRACK</p>
+                            <h2>Recent activity</h2>
+                        </div>
+                        <span class="activity-pill">LATEST UPDATES</span>
+                    </div>
+                    <div id="recent-activity" class="activity-list">
+                        <p class="activity-empty">Loading your activity...</p>
+                    </div>
+                </section>
+
+                <footer class="dashboard-footer">
+                    <span>© 2026 CareerPilot</span>
+                    <span>Built for your next opportunity <b>✦</b></span>
+                </footer>
+            </div>
+        </main>
     </div>
-
-    <div class="dashboard-actions">
-        <button id="refresh-dashboard">Refresh Data</button>
-        <p id="dashboard-status">Your career activity at a glance.</p>
-    </div>
-</section>
-
-
-        <section class="stats-grid">
-            <div class="stat-card">
-                <h3>Resume Analyses</h3>
-                <p id="resume-count">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Skill Gap Analyses</h3>
-                <p id="skill-count">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Learning Roadmaps</h3>
-                <p id="roadmap-count">0</p>
-            </div>
-
-            <div class="stat-card">
-                <h3>Mock Interviews</h3>
-                <p id="interview-count">0</p>
-            </div>
-        </section>
-
-        <section class="activity-section">
-            <h2>Recent Activity</h2>
-            <div id="recent-activity">
-                <p>Loading your activity...</p>
-            </div>
-        </section>
-
-    </main>
-
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
     <script src="dashboard.js"></script>
 </body>
 </html>
