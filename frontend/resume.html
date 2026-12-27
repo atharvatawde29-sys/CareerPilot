@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f5ed">
+    <title>CareerPilot | Resume Analyzer</title>
+    <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="dashboard.html" aria-label="CareerPilot dashboard">
+                <span class="brand-mark">✦</span>
+                <span>CareerPilot</span>
+            </a>
+
+            <p class="nav-label">WORKSPACE</p>
+            <nav class="navigation" aria-label="Main navigation">
+                <a class="nav-link" href="dashboard.html"><span class="nav-icon">⌂</span> Dashboard</a>
+                <a class="nav-link" href="assistant.html"><span class="nav-icon">✧</span> AI Career Assistant</a>
+                <a class="nav-link active" href="resume.html" aria-current="page"><span class="nav-icon">▤</span> Resume Analyzer</a>
+                <a class="nav-link" href="jobs.html"><span class="nav-icon">⌕</span> Job Matching</a>
+                <a class="nav-link" href="skills.html"><span class="nav-icon">◈</span> Skill Analysis</a>
+                <a class="nav-link" href="roadmap.html"><span class="nav-icon">▦</span> Learning Roadmap</a>
+                <a class="nav-link" href="interview.html"><span class="nav-icon">◇</span> Mock Interviews</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile-avatar" id="profileAvatar">S</div>
+                <div class="profile-copy">
+                    <strong id="profileName">Student</strong>
+                    <span>CareerPilot User</span>
+                </div>
+                <button class="logout-button" id="logoutButton" type="button" title="Log out" aria-label="Log out">↗</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+                <div>
+                    <p class="breadcrumb">Workspace <span>/</span> Resume Analyzer</p>
+                    <h1>Resume Analyzer</h1>
+                </div>
+                <div class="topbar-status"><span class="status-dot"></span> AI-powered insights</div>
+            </header>
+
+            <section class="page-content">
+                <div class="intro">
+                    <span class="eyebrow">CAREER PROFILE</span>
+                    <h2>Make your resume work harder.</h2>
+                    <p>Upload your resume and let CareerPilot review its content, highlight your strengths, and suggest practical improvements.</p>
+                </div>
+
+                <section class="upload-card" aria-labelledby="uploadTitle">
+                    <div class="upload-symbol" aria-hidden="true">↑</div>
+                    <h2 id="uploadTitle">Upload your resume</h2>
+                    <p class="upload-description">Choose a PDF file to receive your personalized resume analysis.</p>
+
+                    <label class="file-picker" for="resumeFile">
+                        <span class="file-picker-icon">＋</span>
+                        <span class="file-picker-copy">
+                            <strong id="fileName">Choose a PDF file</strong>
+                            <small id="fileHint">PDF format · Maximum file size 10 MB</small>
+                        </span>
+                        <span class="browse-label">Browse files</span>
+                    </label>
+                    <input type="file" id="resumeFile" accept=".pdf,application/pdf">
+
+                    <button type="button" id="analyzeResumeButton" class="primary-button">Analyze my resume <span>→</span></button>
+                    <p id="resumeStatus" class="status-message" role="status" aria-live="polite"></p>
+                    <p class="privacy-note">Your resume is used to generate this analysis. Avoid uploading documents containing information you do not want processed.</p>
+                </section>
+
+                <section class="results-section" aria-labelledby="resultsTitle">
+                    <div class="results-heading">
+                        <div>
+                            <span class="eyebrow">YOUR REPORT</span>
+                            <h2 id="resultsTitle">Resume insights</h2>
+                            <p>Your analysis will appear here after processing.</p>
+                        </div>
+                        <span class="report-tag">AI analysis</span>
+                    </div>
+                    <div id="resumeResults" class="resume-results" aria-live="polite">
+                        <div class="empty-state">
+                            <span class="empty-icon">▤</span>
+                            <strong>Your report is waiting</strong>
+                            <p>Upload a resume above and select “Analyze my resume” to get started.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <script src="resume.js"></script>
+</body>
+</html>
