@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analysis | CareerPilot</title>
+    <link rel="stylesheet" href="skills.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">C</span>
+            <span>CareerPilot</span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="nav-links">
+            <a href="dashboard.html"><span>⌂</span> Dashboard</a>
+            <a href="assistant.html"><span>✦</span> AI Assistant</a>
+            <a href="resume.html"><span>▤</span> Resume Analyzer</a>
+            <a class="active" href="skills.html"><span>◈</span> Skill Gap Analysis</a>
+            <a href="roadmap.html"><span>⌁</span> Learning Roadmap</a>
+            <a href="jobs.html"><span>⌕</span> Job Matching</a>
+            <a href="interview.html"><span>◎</span> Mock Interview</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar" id="userAvatar">S</div>
+
+                <div class="profile-copy">
+                    <strong id="userName">Student</strong>
+                    <small id="userEmail">CareerPilot member</small>
+                </div>
+            </div>
+
+            <button class="logout-button" id="logoutButton">
+                ↪ Log out
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-button" id="menuButton">☰</button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span>
+                <strong>Skill Gap Analysis</strong>
+            </div>
+
+            <div class="topbar-note">
+                Your career, one step at a time.
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">CAREER DEVELOPMENT</p>
+
+                    <h1>Skill Gap Analysis</h1>
+
+                    <p class="intro">
+                        Discover how your current skills compare
+                        with your target career.
+                    </p>
+                </div>
+
+                <div class="heading-art">◈</div>
+
+            </div>
+
+            <!-- Analysis Form -->
+            <section class="analysis-panel">
+
+                <div class="panel-heading">
+
+                    <div class="panel-icon">✦</div>
+
+                    <div>
+                        <h2>Analyze Your Career Skills</h2>
+
+                        <p>
+                            Upload your resume and choose the role
+                            you're working towards.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- Resume Upload -->
+                    <div class="field-group">
+
+                        <label for="skillResumeFile">
+                            Upload Resume (PDF)
+                        </label>
+
+                        <label class="file-picker" for="skillResumeFile">
+
+                            <span class="file-icon">⇧</span>
+
+                            <span class="file-picker-copy">
+                                <strong id="fileName">
+                                    Choose your resume
+                                </strong>
+
+                                <small>
+                                    PDF format · Maximum 10 MB
+                                </small>
+                            </span>
+
+                            <span class="browse-button">Browse</span>
+
+                        </label>
+
+                        <input
+                            class="visually-hidden"
+                            type="file"
+                            id="skillResumeFile"
+                            accept=".pdf,application/pdf"
+                        >
+
+                    </div>
+
+                    <!-- Target Role -->
+                    <div class="field-group">
+
+                        <label for="targetRole">
+                            Select Target Career
+                        </label>
+
+                        <select id="targetRole">
+
+                            <option value="Python Developer">
+                                Python Developer
+                            </option>
+
+                            <option value="Frontend Developer">
+                                Frontend Developer
+                            </option>
+
+                            <option value="Backend Developer">
+                                Backend Developer
+                            </option>
+
+                            <option value="Data Analyst">
+                                Data Analyst
+                            </option>
+
+                            <option value="Machine Learning Engineer">
+                                Machine Learning Engineer
+                            </option>
+
+                        </select>
+
+                        <small class="field-hint">
+                            Choose the role you want to prepare for.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="analyzeSkillsButton"
+                    class="primary-button"
+                >
+                    Analyze My Skills <span>→</span>
+                </button>
+
+                <p
+                    id="skillStatus"
+                    class="status-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+            <!-- Results -->
+            <section
+                id="skillResults"
+                class="skill-results"
+                aria-live="polite"
+            ></section>
+
+            <!-- Tip -->
+            <div class="tip-card">
+
+                <span class="tip-icon">✧</span>
+
+                <p>
+                    <strong>Remember:</strong>
+                    A skill gap is a learning guide, not a judgement.
+                    Use your results to decide what to practise next.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="skills.js"></script>
+
+</body>
+</html>
