@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Roadmap | CareerPilot</title>
+    <link rel="stylesheet" href="roadmap.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">Career<span>Pilot</span></div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="assistant.html">AI Assistant</a>
+            <a href="resume.html">Resume Analyzer</a>
+            <a href="skills.html">Skill Gap Analysis</a>
+            <a href="jobs.html">Job Matching</a>
+            <a href="roadmap.html" class="active">Learning Roadmap</a>
+            <a href="interview.html">Mock Interview</a>
+        </nav>
+
+        <button type="button" id="logoutButton" class="logout-button">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button" id="menuButton" class="menu-button">☰</button>
+
+            <div>
+                <h2>Learning Roadmap</h2>
+                <p>Build skills. Follow your goals. Grow your career.</p>
+            </div>
+
+            <div id="profileName">Welcome!</div>
+        </header>
+
+        <!-- Page Introduction -->
+        <section class="page-heading">
+            <p class="eyebrow">YOUR PERSONAL LEARNING PLAN</p>
+            <h1>Your Career Growth Journey</h1>
+            <p>
+                Get an AI-generated learning roadmap designed around
+                your target career and the skills you need to develop.
+            </p>
+        </section>
+
+        <!-- Roadmap Form -->
+        <section class="roadmap-form-card">
+
+            <div class="form-icon">✦</div>
+
+            <h2>Create Your Learning Roadmap</h2>
+
+            <p class="form-description">
+                Tell CareerPilot about your career goal and the skills
+                you want to improve.
+            </p>
+
+            <form id="roadmapForm">
+
+                <label for="targetRole">Target Career Role</label>
+
+                <select id="targetRole" required>
+                    <option value="">Select your target role</option>
+                    <option value="Python Developer">Python Developer</option>
+                    <option value="Frontend Developer">Frontend Developer</option>
+                    <option value="Backend Developer">Backend Developer</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Machine Learning Engineer">
+                        Machine Learning Engineer
+                    </option>
+                </select>
+
+                <label for="missingSkills">Skills You Want to Learn</label>
+
+                <textarea
+                    id="missingSkills"
+                    rows="4"
+                    placeholder="Example: Python, SQL, Machine Learning, React"
+                    required
+                ></textarea>
+
+                <p class="input-hint">
+                    Separate multiple skills using commas.
+                </p>
+
+                <button type="submit" id="generateRoadmapButton">
+                    Generate My Roadmap <span>→</span>
+                </button>
+
+                <p id="roadmapStatus" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Generated Roadmap -->
+        <section class="roadmap-results-section">
+
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+                    <h2>Your Weekly Roadmap</h2>
+                    <p id="roadmapSummary">
+                        Your personalized learning plan will appear here.
+                    </p>
+                </div>
+            </div>
+
+            <div id="roadmapResults" class="roadmap-results">
+
+                <div class="empty-state">
+                    <div class="empty-icon">✦</div>
+                    <strong>Your roadmap starts here</strong>
+                    <p>
+                        Select your target career, enter your skills,
+                        and generate your personalized learning plan.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>CareerPilot — Your career journey starts here.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="roadmap.js"></script>
+
+</body>
+</html>
