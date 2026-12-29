@@ -29,6 +29,7 @@ app.add_middleware(
     "http://127.0.0.1:5500",
     "http://localhost:5500",
     "https://careerpilot-1.netlify.app"
+    "https://atharvatawde29-sys.github.io"
 ],
     allow_credentials=False,
     allow_methods=["*"],
