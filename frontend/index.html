@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F5ED">
 
     <title>CareerPilot | AI Career Assistant</title>
 
@@ -23,39 +24,52 @@
                 <h2>CareerPilot</h2>
             </div>
 
-            <p class="menu-label">WORKSPACE</p>
+            <div class="sidebar-menu">
+                <p class="menu-label">WORKSPACE</p>
 
-            <nav>
-                <a href="#" class="nav-item active">
-                    <span>◈</span> AI Career Assistant
-                </a>
+                <nav>
+                    <a href="#" class="nav-item active">
+                        <span>✧</span>
+                        <span>AI Career Assistant</span>
+                    </a>
 
-                <a href="#resumeAnalyzer" class="nav-item">
-                    <span>▤</span> Resume Analyzer
-                </a>
+                    <a href="#resumeAnalyzer" class="nav-item">
+                        <span>▤</span>
+                        <span>Resume Analyzer</span>
+                    </a>
 
-                <a href="#jobMatching" class="nav-item">
-                    <span>⌕</span> Job Matching
-                </a>
+                    <a href="#jobMatching" class="nav-item">
+                        <span>⌕</span>
+                        <span>Job Matching</span>
+                    </a>
 
-                <a href="#skillAnalysis" class="nav-item">
-                    <span>◈</span> Skill Analysis
-                </a>
+                    <a href="#skillAnalysis" class="nav-item">
+                        <span>◈</span>
+                        <span>Skill Analysis</span>
+                    </a>
 
-                <a href="#learningRoadmap" class="nav-item">
-                    <span>▦</span> Learning Roadmap
-                </a>
+                    <a href="#learningRoadmap" class="nav-item">
+                        <span>▦</span>
+                        <span>Learning Roadmap</span>
+                    </a>
 
-                <a href="#mockInterview" class="nav-item">
-                    <span>🎤</span> Mock Interviews
-                </a>
-                <a href="dashboard.html">Dashboard</a>
-            </nav>
+                    <a href="#mockInterview" class="nav-item">
+                        <span>◇</span>
+                        <span>Mock Interviews</span>
+                    </a>
+
+                    <a href="dashboard.html" class="nav-item">
+                        <span>▣</span>
+                        <span>Dashboard</span>
+                    </a>
+                </nav>
+            </div>
 
             <div class="sidebar-bottom">
                 <div class="profile">
                     <div class="avatar">S</div>
-                    <div>
+
+                    <div class="profile-info">
                         <strong>Student</strong>
                         <small>CareerPilot User</small>
                     </div>
@@ -64,33 +78,42 @@
 
         </aside>
 
+
         <!-- Main Content -->
         <main class="main-content">
 
+            <!-- Top Header -->
             <header class="topbar">
-                <div>
+
+                <div class="topbar-heading">
                     <p class="breadcrumb">Workspace / AI Assistant</p>
                     <h3>AI Career Assistant</h3>
                 </div>
 
                 <div class="status">
                     <span class="status-dot"></span>
-                    AI Assistant
+                    <span>AI Assistant</span>
                 </div>
+
             </header>
 
-            <!-- Chat Section -->
-            <section class="chat-section">
+
+            <!-- AI Career Assistant -->
+            <section class="chat-section" id="careerAssistant">
 
                 <div class="welcome-message">
+
                     <div class="welcome-icon">✦</div>
+
+                    <span class="welcome-tag">YOUR PERSONAL CAREER COMPANION</span>
 
                     <h1>Your career journey starts here.</h1>
 
                     <p>
-                        Ask questions, explore career opportunities,
-                        and build a roadmap towards your dream career.
+                        Explore career opportunities, discover your strengths,
+                        and get guidance to move closer to your dream career.
                     </p>
+
                 </div>
 
                 <div id="chatMessages" class="chat-messages"></div>
@@ -107,7 +130,7 @@
                         ></textarea>
 
                         <div class="input-footer">
-                            <span>CareerPilot AI</span>
+                            <span>✦ Powered by CareerPilot AI</span>
 
                             <button type="submit" id="sendButton">
                                 Send ↑
@@ -123,221 +146,279 @@
                 </div>
 
             </section>
-            <!-- Resume Analyzer Section -->
+
+
+            <!-- Resume Analyzer -->
             <section class="resume-section" id="resumeAnalyzer">
 
                 <div class="section-heading">
+                    <span class="section-eyebrow">CAREER PROFILE</span>
                     <h1>AI Resume Analyzer</h1>
-                    <p>Upload your resume and get AI-powered career insights.</p>
+                    <p>
+                        Get a deeper understanding of your resume
+                        and discover ways to improve it.
+                    </p>
                 </div>
 
                 <div class="resume-upload-box">
+
                     <div class="upload-icon">📄</div>
 
-                        <h2>Upload Your Resume</h2>
-                        <p>Choose your resume in PDF format (Maximum 10 MB).</p>
+                    <h2>Upload Your Resume</h2>
 
-                        <input
-            type="file"
-            id="resumeFile"
-            accept=".pdf,application/pdf"
-                        >
+                    <p>
+                        Upload your resume in PDF format to receive
+                        AI-powered career insights.
+                    </p>
 
-                        <button type="button" id="analyzeResumeButton">
-            Analyze Resume
-                        </button>
+                    <label for="resumeFile">Choose your PDF resume</label>
 
-                        <p id="resumeStatus"></p>
+                    <input
+                        type="file"
+                        id="resumeFile"
+                        accept=".pdf,application/pdf"
+                    >
+
+                    <button type="button" id="analyzeResumeButton">
+                        Analyze Resume →
+                    </button>
+
+                    <p id="resumeStatus" aria-live="polite"></p>
+
+                    <small class="upload-note">
+                        PDF format only · Maximum file size 10 MB
+                    </small>
+
                 </div>
 
                 <div id="resumeResults" class="resume-results"></div>
 
             </section>
-            <!-- Skill Gap Analysis Section -->
-<section class="skill-section" id="skillAnalysis">
 
-    <div class="section-heading">
-        <h1>Skill Gap Analysis</h1>
-        <p>
-            Discover how your current skills compare
-            with your target career.
-        </p>
-    </div>
 
-    <div class="skill-upload-box">
+            <!-- Job Matching -->
+            <section class="jobs-section" id="jobMatching">
 
-        <h2>Analyze Your Career Skills</h2>
+                <div class="section-heading">
+                    <span class="section-eyebrow">CAREER OPPORTUNITIES</span>
+                    <h1>AI Job Matching</h1>
+                    <p>
+                        Discover opportunities that align with your
+                        skills and career profile.
+                    </p>
+                </div>
 
-        <p>Upload your resume and select your target role.</p>
+                <div class="jobs-upload-box">
 
-        <label for="skillResumeFile">Upload Resume (PDF)</label>
+                    <div class="upload-icon">💼</div>
 
-        <input
-            type="file"
-            id="skillResumeFile"
-            accept=".pdf,application/pdf"
-        >
+                    <h2>Find Your Best Job Matches</h2>
 
-        <label for="targetRole">Select Target Career</label>
+                    <p>
+                        Upload your resume and let CareerPilot
+                        identify suitable job matches.
+                    </p>
 
-        <select id="targetRole">
-            <option value="Python Developer">Python Developer</option>
-            <option value="Frontend Developer">Frontend Developer</option>
-            <option value="Backend Developer">Backend Developer</option>
-            <option value="Data Analyst">Data Analyst</option>
-            <option value="Machine Learning Engineer">
-                Machine Learning Engineer
-            </option>
-        </select>
+                    <label for="jobResumeFile">Upload Resume (PDF)</label>
 
-        <button type="button" id="analyzeSkillsButton">
-            Analyze Skills
-        </button>
+                    <input
+                        type="file"
+                        id="jobResumeFile"
+                        accept=".pdf,application/pdf"
+                    >
 
-        <p id="skillStatus"></p>
+                    <button type="button" id="findJobsButton">
+                        Find Matching Jobs →
+                    </button>
 
-    </div>
+                    <p id="jobsStatus" aria-live="polite"></p>
 
-    <div id="skillResults" class="skill-results"></div>
+                </div>
 
-</section>
-<!-- Learning Roadmap Section -->
-<section class="roadmap-section" id="learningRoadmap">
+                <div id="jobResults" class="job-results"></div>
 
-    <div class="section-heading">
-        <h1>Personalized Learning Roadmap</h1>
-        <p>
-            Turn your skill gaps into a structured learning journey.
-        </p>
-    </div>
+            </section>
 
-    <div class="roadmap-input-box">
 
-        <h2>Generate Your Learning Plan</h2>
+            <!-- Skill Gap Analysis -->
+            <section class="skill-section" id="skillAnalysis">
 
-        <p>Select your target career to generate a roadmap.</p>
+                <div class="section-heading">
+                    <span class="section-eyebrow">SKILL DEVELOPMENT</span>
+                    <h1>Skill Gap Analysis</h1>
+                    <p>
+                        Understand your current skill level and identify
+                        the skills needed for your target career.
+                    </p>
+                </div>
 
-        <label for="roadmapRole">Target Career</label>
+                <div class="skill-upload-box">
 
-        <select id="roadmapRole">
-            <option value="Python Developer">Python Developer</option>
-            <option value="Frontend Developer">Frontend Developer</option>
-            <option value="Backend Developer">Backend Developer</option>
-            <option value="Data Analyst">Data Analyst</option>
-            <option value="Machine Learning Engineer">
-                Machine Learning Engineer
-            </option>
-        </select>
+                    <h2>Analyze Your Career Skills</h2>
 
-        <button type="button" id="generateRoadmapButton">
-            Generate Learning Roadmap
-        </button>
+                    <p>
+                        Upload your resume and choose the role
+                        you want to work towards.
+                    </p>
 
-        <p id="roadmapStatus"></p>
+                    <label for="skillResumeFile">Upload Resume (PDF)</label>
 
-    </div>
+                    <input
+                        type="file"
+                        id="skillResumeFile"
+                        accept=".pdf,application/pdf"
+                    >
 
-    <div id="roadmapResults" class="roadmap-results"></div>
+                    <label for="targetRole">Select Target Career</label>
 
-</section>
-<!-- Job Matching Section -->
+                    <select id="targetRole">
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Machine Learning Engineer">
+                            Machine Learning Engineer
+                        </option>
+                    </select>
 
-<section class="jobs-section" id="jobMatching">
+                    <button type="button" id="analyzeSkillsButton">
+                        Analyze My Skills →
+                    </button>
 
-    <div class="section-heading">
-        <h1>AI Job Matching</h1>
-        <p>
-            Discover job opportunities that match your skills.
-        </p>
-    </div>
+                    <p id="skillStatus" aria-live="polite"></p>
 
-    <div class="jobs-upload-box">
+                </div>
 
-        <h2>Find Your Best Job Matches</h2>
+                <div id="skillResults" class="skill-results"></div>
 
-        <p>Upload your resume to discover suitable opportunities.</p>
+            </section>
 
-        <label for="jobResumeFile">Upload Resume (PDF)</label>
 
-        <input
-            type="file"
-            id="jobResumeFile"
-            accept=".pdf,application/pdf"
-        >
+            <!-- Learning Roadmap -->
+            <section class="roadmap-section" id="learningRoadmap">
 
-        <button type="button" id="findJobsButton">
-            Find Matching Jobs
-        </button>
+                <div class="section-heading">
+                    <span class="section-eyebrow">YOUR LEARNING JOURNEY</span>
+                    <h1>Personalized Learning Roadmap</h1>
+                    <p>
+                        Turn your skill gaps into a structured learning
+                        plan and take the next step in your career.
+                    </p>
+                </div>
 
-        <p id="jobsStatus"></p>
+                <div class="roadmap-input-box">
 
-    </div>
+                    <h2>Build Your Learning Plan</h2>
 
-    <div id="jobResults" class="job-results"></div>
+                    <p>
+                        Select your target career to generate
+                        a personalized learning roadmap.
+                    </p>
 
-</section>
+                    <label for="roadmapRole">Target Career</label>
 
-<!-- AI Mock Interview Section -->
-<section class="interview-section" id="mockInterview">
+                    <select id="roadmapRole">
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Machine Learning Engineer">
+                            Machine Learning Engineer
+                        </option>
+                    </select>
 
-    <div class="section-heading">
-        <h1>AI Mock Interview</h1>
-        <p>Practice interviews and improve your confidence with AI-powered feedback.</p>
-    </div>
+                    <button type="button" id="generateRoadmapButton">
+                        Generate Learning Roadmap →
+                    </button>
 
-    <div class="interview-container">
+                    <p id="roadmapStatus" aria-live="polite"></p>
 
-        <h2>Start Your Mock Interview</h2>
-        <p>Choose your career role and interview difficulty.</p>
+                </div>
 
-        <label for="interviewRole">Target Career</label>
-        <select id="interviewRole">
-            <option value="Python Developer">Python Developer</option>
-            <option value="Frontend Developer">Frontend Developer</option>
-            <option value="Backend Developer">Backend Developer</option>
-            <option value="Data Analyst">Data Analyst</option>
-            <option value="Machine Learning Engineer">Machine Learning Engineer</option>
-        </select>
+                <div id="roadmapResults" class="roadmap-results"></div>
 
-        <label for="interviewDifficulty">Difficulty Level</label>
-        <select id="interviewDifficulty">
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-        </select>
+            </section>
 
-        <button type="button" id="startInterviewButton">
-            Start Interview
-        </button>
 
-        <p id="interviewStatus"></p>
+            <!-- Mock Interview -->
+            <section class="interview-section" id="mockInterview">
 
-    </div>
+                <div class="section-heading">
+                    <span class="section-eyebrow">PRACTICE & IMPROVE</span>
+                    <h1>AI Mock Interview</h1>
+                    <p>
+                        Prepare for real interviews, practice your answers,
+                        and improve with AI-powered feedback.
+                    </p>
+                </div>
 
-    <div id="interviewQuestionBox" class="interview-question-box">
+                <div class="interview-container">
 
-        <h2>Interview Question</h2>
+                    <div class="upload-icon">🎤</div>
 
-        <p id="interviewQuestion"></p>
+                    <h2>Start Your Mock Interview</h2>
 
-        <label for="interviewAnswer">Your Answer</label>
+                    <p>
+                        Choose your target career and preferred
+                        interview difficulty.
+                    </p>
 
-        <textarea
-            id="interviewAnswer"
-            placeholder="Write your answer here..."
-            rows="6"
-        ></textarea>
+                    <label for="interviewRole">Target Career</label>
 
-        <button type="button" id="submitInterviewAnswer">
-            Submit Answer
-        </button>
+                    <select id="interviewRole">
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Machine Learning Engineer">
+                            Machine Learning Engineer
+                        </option>
+                    </select>
 
-    </div>
+                    <label for="interviewDifficulty">Difficulty Level</label>
 
-    <div id="interviewFeedback" class="interview-feedback"></div>
+                    <select id="interviewDifficulty">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
 
-</section>
+                    <button type="button" id="startInterviewButton">
+                        Start Interview →
+                    </button>
 
+                    <p id="interviewStatus" aria-live="polite"></p>
+
+                </div>
+
+                <div id="interviewQuestionBox" class="interview-question-box">
+
+                    <h2>Interview Question</h2>
+
+                    <p id="interviewQuestion"></p>
+
+                    <label for="interviewAnswer">Your Answer</label>
+
+                    <textarea
+                        id="interviewAnswer"
+                        placeholder="Write your answer here..."
+                        rows="6"
+                    ></textarea>
+
+                    <button type="button" id="submitInterviewAnswer">
+                        Submit Answer →
+                    </button>
+
+                </div>
+
+                <div id="interviewFeedback" class="interview-feedback"></div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>© 2026 CareerPilot. Your journey, your future.</p>
+            </footer>
 
         </main>
 

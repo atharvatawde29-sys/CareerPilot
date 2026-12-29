@@ -1,14 +1,54 @@
 
+/* =========================================
+   CAREERPILOT — CREAM & OLIVE THEME
+========================================= */
+
+:root {
+    --background: #F7F5ED;
+    --surface: #FFFEFA;
+    --surface-soft: #F1EEE3;
+    --olive: #747B4E;
+    --olive-dark: #59613A;
+    --olive-light: #E9EADB;
+    --text: #39352B;
+    --muted: #827E70;
+    --border: #E7E2D5;
+    --success: #64815D;
+    --shadow: 0 8px 28px rgba(57, 53, 43, 0.06);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #0b1020;
-    color: #f5f6fa;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .app-container {
@@ -16,62 +56,91 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar */
+
+/* =========================================
+   SIDEBAR
+========================================= */
 
 .sidebar {
-    width: 250px;
-    background: #11182b;
-    border-right: 1px solid #252e43;
-    padding: 28px 18px;
+    width: 255px;
+    min-width: 255px;
+    min-height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 30px 19px;
     display: flex;
     flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
     margin-bottom: 55px;
+    padding: 0 8px;
 }
 
 .logo h2 {
-    font-size: 21px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
 }
 
 .logo-icon {
-    color: #a78bfa;
-    font-size: 29px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--olive-light);
+    color: var(--olive-dark);
+    border-radius: 12px;
+    font-size: 25px;
 }
 
 .menu-label {
-    color: #8490a8;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin: 0 0 15px 12px;
 }
 
 nav {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 7px;
 }
 
 .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     text-decoration: none;
-    color: #aab4c8;
-    padding: 13px;
-    border-radius: 9px;
-    font-size: 14px;
+    color: #777467;
+    padding: 12px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s ease;
 }
 
-.nav-item span {
-    margin-right: 10px;
+.nav-item span:first-child {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
 }
 
 .nav-item:hover,
 .nav-item.active {
-    background: #272344;
-    color: #c4b5fd;
+    background: var(--olive-light);
+    color: var(--olive-dark);
+}
+
+.nav-item.active {
+    font-weight: 700;
 }
 
 .sidebar-bottom {
@@ -82,18 +151,19 @@ nav {
     display: flex;
     align-items: center;
     gap: 12px;
-    border-top: 1px solid #252e43;
-    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    padding: 20px 5px 0;
 }
 
 .avatar {
-    background: #7c3aed;
-    width: 38px;
-    height: 38px;
+    width: 39px;
+    height: 39px;
     border-radius: 50%;
+    background: var(--olive);
+    color: white;
     display: grid;
     place-items: center;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .profile strong,
@@ -101,12 +171,20 @@ nav {
     display: block;
 }
 
-.profile small {
-    color: #8490a8;
-    margin-top: 4px;
+.profile strong {
+    font-size: 13px;
 }
 
-/* Main content */
+.profile small {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+
+/* =========================================
+   MAIN CONTENT & TOPBAR
+========================================= */
 
 .main-content {
     flex: 1;
@@ -116,70 +194,102 @@ nav {
 }
 
 .topbar {
-    padding: 23px 35px;
-    border-bottom: 1px solid #252e43;
+    min-height: 88px;
+    padding: 18px 42px;
+    background: rgba(255, 254, 250, 0.85);
+    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
 }
 
 .breadcrumb {
-    color: #8490a8;
-    font-size: 12px;
-    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 3px;
 }
 
 .topbar h3 {
     font-size: 19px;
+    font-weight: 700;
 }
 
 .status {
-    color: #aab4c8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--olive-dark);
     font-size: 12px;
+    font-weight: 600;
+    background: var(--olive-light);
+    padding: 8px 13px;
+    border-radius: 30px;
 }
 
 .status-dot {
-    display: inline-block;
     width: 8px;
     height: 8px;
-    background: #34d399;
+    background: var(--success);
     border-radius: 50%;
-    margin-right: 6px;
 }
 
-/* Chat area */
+
+/* =========================================
+   AI CAREER ASSISTANT
+========================================= */
 
 .chat-section {
     width: 100%;
-    max-width: 900px;
+    max-width: 1000px;
     margin: auto;
-    padding: 35px 25px;
+    padding: 45px 40px;
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-height: 600px;
 }
 
 .welcome-message {
     text-align: center;
-    margin: 35px 0;
+    margin: 35px 0 45px;
 }
 
 .welcome-icon {
-    color: #a78bfa;
-    font-size: 42px;
-    margin-bottom: 15px;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    background: var(--olive-light);
+    color: var(--olive-dark);
+    border-radius: 21px;
+    font-size: 35px;
+}
+
+.welcome-tag,
+.section-eyebrow {
+    display: inline-block;
+    color: var(--olive-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
 }
 
 .welcome-message h1 {
-    font-size: clamp(24px, 4vw, 34px);
-    margin-bottom: 13px;
+    font-size: clamp(26px, 4vw, 39px);
+    line-height: 1.2;
+    letter-spacing: -1.1px;
+    margin-bottom: 15px;
 }
 
 .welcome-message p {
-    color: #9ba7bd;
-    line-height: 1.7;
-    max-width: 570px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 590px;
     margin: auto;
+    font-size: 14px;
 }
 
 .chat-messages {
@@ -191,35 +301,45 @@ nav {
 
 .message {
     max-width: 80%;
-    padding: 15px 18px;
-    border-radius: 14px;
+    padding: 15px 19px;
+    border-radius: 15px;
     line-height: 1.7;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    font-size: 14px;
 }
 
 .user-message {
-    background: #49368a;
+    background: var(--olive);
+    color: white;
     align-self: flex-end;
+    border-bottom-right-radius: 4px;
 }
 
 .ai-message {
-    background: #182238;
-    border: 1px solid #293650;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
     align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    box-shadow: var(--shadow);
 }
-
-/* Input */
 
 .chat-input-area {
     margin-top: auto;
 }
 
 #chatForm {
-    background: #151f33;
-    border: 1px solid #35415b;
-    border-radius: 14px;
-    padding: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 17px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease;
+}
+
+#chatForm:focus-within {
+    border-color: var(--olive);
 }
 
 #userInput {
@@ -228,715 +348,375 @@ nav {
     border: none;
     outline: none;
     resize: vertical;
-    color: white;
+    color: var(--text);
     font: inherit;
-    min-height: 55px;
+    min-height: 60px;
+    font-size: 14px;
 }
 
 #userInput::placeholder {
-    color: #8490a8;
+    color: #A39F92;
 }
 
 .input-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     margin-top: 12px;
-    color: #8490a8;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 #sendButton {
-    background: #7c3aed;
+    background: var(--olive);
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
+    padding: 10px 22px;
+    border-radius: 9px;
+    font-size: 13px;
     font-weight: 600;
+    transition: 0.2s ease;
 }
 
 #sendButton:hover {
-    background: #6d28d9;
-}
-
-#sendButton:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+    background: var(--olive-dark);
 }
 
 .disclaimer {
     text-align: center;
-    color: #77839a;
-    font-size: 11px;
+    color: #999485;
+    font-size: 10px;
     margin-top: 13px;
 }
 
-/* Mobile responsive */
 
-@media (max-width: 700px) {
-    .sidebar {
-        display: none;
-    }
-
-    .topbar {
-        padding: 18px;
-    }
-
-    .chat-section {
-        padding: 20px 15px;
-    }
-
-    .message {
-        max-width: 95%;
-    }
-
-    .welcome-message {
-        margin: 25px 0;
-    }
-}
-/* ==============================
-   RESUME ANALYZER
-============================== */
-
-.resume-section {
-    padding: 30px;
-    color: #ffffff;
-}
-
-.section-heading {
-    margin-bottom: 30px;
-}
-
-.section-heading h1 {
-    font-size: 28px;
-    margin-bottom: 10px;
-}
-
-.section-heading p {
-    color: #a0a0b0;
-    font-size: 14px;
-}
-
-.resume-upload-box {
-    background: #191927;
-    border: 1px dashed #55556b;
-    border-radius: 16px;
-    padding: 40px 20px;
-    text-align: center;
-    max-width: 650px;
-    margin-bottom: 30px;
-}
-
-.upload-icon {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.resume-upload-box h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.resume-upload-box p {
-    color: #a0a0b0;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-#resumeFile {
-    display: block;
-    margin: 20px auto;
-    max-width: 100%;
-    color: #ffffff;
-}
-
-#analyzeResumeButton {
-    background: #7657f6;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#analyzeResumeButton:hover {
-    background: #6343e8;
-}
-
-#analyzeResumeButton:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-#resumeStatus {
-    margin-top: 15px;
-}
-
-.resume-results {
-    max-width: 900px;
-}
-
-.resume-result-card {
-    background: #191927;
-    border: 1px solid #303044;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 16px;
-}
-
-.resume-result-card h3 {
-    color: #a995ff;
-    margin-bottom: 12px;
-}
-
-.resume-result-card p,
-.resume-result-card li {
-    color: #d0d0dc;
-    line-height: 1.7;
-}
-
-.resume-result-card ul {
-    padding-left: 22px;
-}
-
-@media (max-width: 600px) {
-    .resume-section {
-        padding: 18px;
-    }
-
-    .resume-upload-box {
-        padding: 25px 15px;
-    }
-}
-/* Resume Analyzer */
-
-html {
-    scroll-behavior: smooth;
-}
-
-.resume-section {
-    padding: 30px;
-    color: #ffffff;
-    scroll-margin-top: 30px;
-}
-
-.section-heading {
-    margin-bottom: 30px;
-}
-
-.section-heading h1 {
-    font-size: 28px;
-    margin-bottom: 10px;
-}
-
-.section-heading p {
-    color: #a0a0b0;
-}
-
-.resume-upload-box {
-    background: #191927;
-    border: 1px dashed #55556b;
-    border-radius: 16px;
-    padding: 40px 20px;
-    text-align: center;
-    max-width: 650px;
-    margin-bottom: 30px;
-}
-
-.upload-icon {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.resume-upload-box h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.resume-upload-box p {
-    color: #a0a0b0;
-    font-size: 13px;
-}
-
-#resumeFile {
-    display: block;
-    margin: 20px auto;
-    max-width: 100%;
-    color: white;
-}
-
-#analyzeResumeButton {
-    background: #7657f6;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-#analyzeResumeButton:hover {
-    background: #6343e8;
-}
-
-.resume-result-card {
-    background: #191927;
-    border: 1px solid #303044;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 16px;
-}
-
-.resume-result-card h3 {
-    color: #a995ff;
-    margin-bottom: 12px;
-}
-
-.resume-result-card li,
-.resume-result-card p {
-    color: #d0d0dc;
-    line-height: 1.7;
-}
-
-.resume-result-card ul {
-    padding-left: 22px;
-}
-
-@media (max-width: 600px) {
-    .resume-section {
-        padding: 18px;
-    }
-
-    .resume-upload-box {
-        padding: 25px 15px;
-    }
-}
-
-/* ==============================
-   SKILL GAP ANALYSIS
-============================== */
-
-.skill-section {
-    padding: 30px;
-    color: #ffffff;
-    scroll-margin-top: 30px;
-}
-
-.skill-upload-box {
-    background: #191927;
-    border: 1px solid #303044;
-    border-radius: 16px;
-    padding: 30px;
-    max-width: 650px;
-    margin-bottom: 30px;
-}
-
-.skill-upload-box h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.skill-upload-box p {
-    color: #a0a0b0;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-.skill-upload-box label {
-    display: block;
-    color: #d0d0dc;
-    font-size: 14px;
-    margin: 18px 0 8px;
-}
-
-#skillResumeFile,
-#targetRole {
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #414158;
-    background: #242437;
-    color: white;
-    margin-bottom: 15px;
-}
-
-#targetRole {
-    cursor: pointer;
-}
-
-#analyzeSkillsButton {
-    background: #7657f6;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#analyzeSkillsButton:hover {
-    background: #6343e8;
-}
-
-#analyzeSkillsButton:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.skill-results {
-    max-width: 900px;
-}
-
-.skill-result-card {
-    background: #191927;
-    border: 1px solid #303044;
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 18px;
-}
-
-.skill-result-card h3 {
-    color: #a995ff;
-    margin-bottom: 15px;
-}
-
-.skill-result-card p,
-.skill-result-card li {
-    color: #d0d0dc;
-    line-height: 1.8;
-}
-
-.skill-result-card ul {
-    padding-left: 22px;
-}
-
-.skill-progress {
-    height: 12px;
-    background: #303044;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 15px;
-}
-
-.skill-progress-fill {
-    height: 100%;
-    background: #7657f6;
-    border-radius: 20px;
-    transition: width 0.5s ease;
-}
-
-@media (max-width: 600px) {
-    .skill-section {
-        padding: 18px;
-    }
-
-    .skill-upload-box {
-        padding: 20px;
-    }
-}
-/* Learning Roadmap Section */
-.roadmap-section {
-    display: block;
-    padding: 30px;
-    color: #ffffff;
-    scroll-margin-top: 30px;
-}
-
-.roadmap-input-box {
-    max-width: 650px;
-    margin: 25px auto;
-    padding: 30px;
-    background: #191927;
-    border: 1px solid #303044;
-    border-radius: 14px;
-}
-
-.roadmap-input-box h2 {
-    margin-bottom: 10px;
-}
-
-.roadmap-input-box p {
-    color: #94a3b8;
-    margin-bottom: 20px;
-}
-
-.roadmap-input-box label {
-    display: block;
-    margin: 15px 0 8px;
-}
-
-#roadmapRole {
-    width: 100%;
-    padding: 12px;
-    background: #0f172a;
-    color: #ffffff;
-    border: 1px solid #475569;
-    border-radius: 8px;
-    font-size: 15px;
-}
-
-#generateRoadmapButton {
-    width: 100%;
-    margin-top: 20px;
-    padding: 13px;
-    background: #6366f1;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-#generateRoadmapButton:hover {
-    background: #4f46e5;
-}
-
-.roadmap-results {
-    max-width: 900px;
-    margin: 30px auto;
-}
-
-.roadmap-overview,
-.roadmap-week-card {
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 18px;
-}
-
-.roadmap-week-card h3 {
-    color: #a5b4fc;
-    margin-bottom: 12px;
-}
-
-.roadmap-week-card p,
-.roadmap-week-card li {
-    color: #cbd5e1;
-    line-height: 1.7;
-}
-
-.roadmap-week-card ul {
-    padding-left: 22px;
-    margin: 10px 0;
-}
-
-#roadmapStatus {
-    margin-top: 15px;
-    color: #a5b4fc;
-}
-/* ==============================
-   JOB MATCHING
-============================== */
-
-.jobs-section {
-    display: block;
-    padding: 30px;
-    color: #ffffff;
-    scroll-margin-top: 30px;
-}
-
-.jobs-upload-box {
-    background: #191927;
-    border: 1px solid #303044;
-    border-radius: 16px;
-    padding: 30px;
-    max-width: 650px;
-    margin-bottom: 30px;
-}
-
-.jobs-upload-box h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.jobs-upload-box p {
-    color: #a0a0b0;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-.jobs-upload-box label {
-    display: block;
-    color: #d0d0dc;
-    font-size: 14px;
-    margin: 18px 0 8px;
-}
-
-#jobResumeFile {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    color: white;
-    background: #242437;
-    border: 1px solid #414158;
-    border-radius: 8px;
-    margin-bottom: 18px;
-}
-
-#findJobsButton {
-    background: #7657f6;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#findJobsButton:hover {
-    background: #6343e8;
-}
-
-#findJobsButton:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-#jobsStatus {
-    margin-top: 15px;
-}
-
-.job-results {
-    max-width: 900px;
-}
-
-.job-result-card {
-    background: #191927;
-    border: 1px solid #303044;
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 18px;
-}
-
-.job-result-card h3 {
-    color: #a995ff;
-    margin-bottom: 10px;
-}
-
-.job-result-card p,
-.job-result-card li {
-    color: #d0d0dc;
-    line-height: 1.8;
-}
-
-.job-result-card ul {
-    padding-left: 22px;
-    margin: 10px 0;
-}
-
-.job-match-progress {
-    height: 10px;
-    background: #303044;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 12px 0 18px;
-}
-
-.job-match-progress-fill {
-    height: 100%;
-    background: #7657f6;
-    border-radius: 20px;
-    transition: width 0.5s ease;
-}
-
-@media (max-width: 600px) {
-    .jobs-section {
-        padding: 18px;
-    }
-
-    .jobs-upload-box {
-        padding: 20px;
-    }
-}
-
-/* ===================================
-   AI MOCK INTERVIEW
-=================================== */
-
+/* =========================================
+   COMMON SECTION STYLES
+========================================= */
+
+.resume-section,
+.skill-section,
+.roadmap-section,
+.jobs-section,
 .interview-section {
-    display: block;
+    padding: 65px 45px;
+    scroll-margin-top: 20px;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin-bottom: 32px;
+}
+
+.section-heading h1 {
+    font-size: clamp(25px, 3vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.7px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   UPLOAD BOXES & COMMON CARDS
+========================================= */
+
+.resume-upload-box,
+.skill-upload-box,
+.roadmap-input-box,
+.jobs-upload-box,
+.interview-container,
+.interview-question-box,
+.interview-feedback {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
     padding: 30px;
-    color: #ffffff;
-    scroll-margin-top: 30px;
+    box-shadow: var(--shadow);
+}
+
+.resume-upload-box,
+.jobs-upload-box {
+    max-width: 680px;
+    margin-bottom: 30px;
+}
+
+.skill-upload-box,
+.roadmap-input-box {
+    max-width: 680px;
+    margin-bottom: 30px;
 }
 
 .interview-container,
 .interview-question-box,
 .interview-feedback {
-    background: #191927;
-    border: 1px solid #303044;
-    border-radius: 16px;
-    padding: 25px;
-    max-width: 750px;
+    max-width: 760px;
     margin-bottom: 25px;
 }
 
+.upload-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: var(--olive-light);
+    border-radius: 15px;
+    font-size: 27px;
+    margin-bottom: 19px;
+}
+
+.resume-upload-box h2,
+.skill-upload-box h2,
+.roadmap-input-box h2,
+.jobs-upload-box h2,
 .interview-container h2,
 .interview-question-box h2 {
-    font-size: 20px;
-    margin-bottom: 12px;
+    font-size: 19px;
+    margin-bottom: 9px;
 }
 
+.resume-upload-box p,
+.skill-upload-box p,
+.roadmap-input-box p,
+.jobs-upload-box p,
 .interview-container p {
-    color: #a0a0b0;
+    color: var(--muted);
+    font-size: 13px;
     margin-bottom: 20px;
+    line-height: 1.7;
 }
 
-.interview-container label,
-.interview-question-box label {
+
+/* =========================================
+   FORM LABELS & INPUTS
+========================================= */
+
+label {
     display: block;
-    color: #d0d0dc;
-    font-size: 14px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
     margin: 18px 0 8px;
 }
 
-.interview-container select,
+input[type="file"],
+select,
 #interviewAnswer {
     width: 100%;
-    padding: 12px;
-    color: #ffffff;
-    background: #242437;
-    border: 1px solid #414158;
-    border-radius: 8px;
-    font-size: 14px;
+    padding: 12px 13px;
+    color: var(--text);
+    background: #FAF9F4;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+input[type="file"] {
+    display: block;
+}
+
+input[type="file"]::file-selector-button {
+    border: none;
+    background: var(--olive-light);
+    color: var(--olive-dark);
+    padding: 8px 12px;
+    border-radius: 7px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+select {
+    cursor: pointer;
+}
+
+select:focus,
+input[type="file"]:focus,
+#interviewAnswer:focus {
+    border-color: var(--olive);
+    box-shadow: 0 0 0 3px rgba(116, 123, 78, 0.10);
 }
 
 #interviewAnswer {
     resize: vertical;
     font-family: inherit;
-    line-height: 1.6;
+    line-height: 1.7;
+    min-height: 130px;
 }
 
+#interviewAnswer::placeholder {
+    color: #A39F92;
+}
+
+.upload-note {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+#analyzeResumeButton,
+#analyzeSkillsButton,
+#generateRoadmapButton,
+#findJobsButton,
 #startInterviewButton,
 #submitInterviewAnswer {
-    background: #7657f6;
-    color: #ffffff;
+    background: var(--olive);
+    color: white;
     border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 13px;
     font-weight: 600;
-    margin-top: 18px;
+    transition: 0.2s ease;
+    margin-top: 8px;
 }
 
+#analyzeResumeButton:hover,
+#analyzeSkillsButton:hover,
+#generateRoadmapButton:hover,
+#findJobsButton:hover,
 #startInterviewButton:hover,
 #submitInterviewAnswer:hover {
-    background: #6343e8;
+    background: var(--olive-dark);
+    transform: translateY(-1px);
 }
 
+#analyzeResumeButton:disabled,
+#analyzeSkillsButton:disabled,
+#generateRoadmapButton:disabled,
+#findJobsButton:disabled,
 #startInterviewButton:disabled,
 #submitInterviewAnswer:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
+
+#generateRoadmapButton {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   STATUS MESSAGES
+========================================= */
+
+#resumeStatus,
+#skillStatus,
+#roadmapStatus,
+#jobsStatus,
+#interviewStatus {
+    color: var(--olive-dark);
+    font-size: 13px;
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   RESULT CONTAINERS
+========================================= */
+
+.resume-results,
+.skill-results,
+.roadmap-results,
+.job-results {
+    max-width: 950px;
+}
+
+.resume-result-card,
+.skill-result-card,
+.roadmap-overview,
+.roadmap-week-card,
+.job-result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+}
+
+.resume-result-card h3,
+.skill-result-card h3,
+.roadmap-week-card h3,
+.job-result-card h3 {
+    color: var(--olive-dark);
+    margin-bottom: 13px;
+    font-size: 17px;
+}
+
+.resume-result-card p,
+.resume-result-card li,
+.skill-result-card p,
+.skill-result-card li,
+.roadmap-week-card p,
+.roadmap-week-card li,
+.job-result-card p,
+.job-result-card li {
+    color: #686456;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.resume-result-card ul,
+.skill-result-card ul,
+.roadmap-week-card ul,
+.job-result-card ul {
+    padding-left: 22px;
+    margin: 10px 0;
+}
+
+.skill-progress,
+.job-match-progress {
+    height: 10px;
+    background: var(--surface-soft);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 14px 0 18px;
+}
+
+.skill-progress-fill,
+.job-match-progress-fill {
+    height: 100%;
+    background: var(--olive);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+
+/* =========================================
+   ROADMAP
+========================================= */
+
+.roadmap-overview {
+    background: var(--olive-light);
+}
+
+.roadmap-week-card {
+    border-left: 4px solid var(--olive);
+}
+
+
+/* =========================================
+   MOCK INTERVIEW
+========================================= */
 
 .interview-question-box,
 .interview-feedback {
@@ -944,22 +724,23 @@ html {
 }
 
 #interviewQuestion {
-    color: #c8baff;
-    font-size: 17px;
-    line-height: 1.7;
+    color: var(--olive-dark);
+    font-size: 16px;
+    line-height: 1.8;
     margin: 18px 0;
 }
 
 .interview-feedback h2,
 .interview-feedback h3 {
-    color: #a995ff;
+    color: var(--olive-dark);
     margin: 15px 0 10px;
 }
 
 .interview-feedback p,
 .interview-feedback li {
-    color: #d0d0dc;
+    color: #686456;
     line-height: 1.8;
+    font-size: 13px;
 }
 
 .interview-feedback ul {
@@ -967,14 +748,199 @@ html {
     margin-bottom: 15px;
 }
 
-@media (max-width: 600px) {
-    .interview-section {
-        padding: 18px;
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.main-footer {
+    border-top: 1px solid var(--border);
+    padding: 23px 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    background: var(--surface);
+}
+
+
+/* =========================================
+   ACCESSIBILITY & FOCUS
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(116, 123, 78, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        padding: 25px 14px;
     }
 
+    .topbar {
+        padding: 18px 25px;
+    }
+
+    .resume-section,
+    .skill-section,
+    .roadmap-section,
+    .jobs-section,
+    .interview-section {
+        padding: 45px 25px;
+    }
+
+    .chat-section {
+        padding: 35px 25px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+
+    .app-container {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        padding: 17px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+        margin-bottom: 17px;
+    }
+
+    .sidebar-menu {
+        overflow-x: auto;
+    }
+
+    .menu-label {
+        margin-bottom: 9px;
+    }
+
+    nav {
+        flex-direction: row;
+        gap: 7px;
+        padding-bottom: 5px;
+        min-width: max-content;
+    }
+
+    .nav-item {
+        padding: 9px 11px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .nav-item span:first-child {
+        font-size: 14px;
+        width: auto;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .topbar {
+        min-height: 75px;
+        padding: 15px 18px;
+    }
+
+    .topbar h3 {
+        font-size: 16px;
+    }
+
+    .status {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .chat-section {
+        min-height: 550px;
+        padding: 25px 17px;
+    }
+
+    .welcome-message {
+        margin: 25px 0 35px;
+    }
+
+    .welcome-message h1 {
+        font-size: 27px;
+    }
+
+    .welcome-message p {
+        font-size: 13px;
+    }
+
+    .message {
+        max-width: 95%;
+        font-size: 13px;
+    }
+
+    .resume-section,
+    .skill-section,
+    .roadmap-section,
+    .jobs-section,
+    .interview-section {
+        padding: 40px 18px;
+    }
+
+    .section-heading h1 {
+        font-size: 25px;
+    }
+
+    .resume-upload-box,
+    .skill-upload-box,
+    .roadmap-input-box,
+    .jobs-upload-box,
     .interview-container,
     .interview-question-box,
     .interview-feedback {
-        padding: 20px;
+        padding: 21px;
     }
+
+    .input-footer {
+        align-items: center;
+    }
+
+    .main-footer {
+        padding: 20px 15px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .status {
+        align-self: flex-start;
+    }
+
+    #sendButton {
+        padding: 9px 16px;
+    }
+
 }
